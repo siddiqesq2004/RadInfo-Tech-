@@ -6,6 +6,9 @@ RewriteBase /
 RewriteRule ^sitemap\.xml$ - [L]
 RewriteRule ^robots\.txt$ - [L]
 
+# Route /admin directly to admin/index.php
+RewriteRule ^admin/?$ admin/index.php [L]
+
 # Extensionless URLs: allow accessing /about instead of /about.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

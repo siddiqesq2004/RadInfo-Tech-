@@ -9,75 +9,248 @@
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="Radinfo Tech | Software Development, Internship Programs, Placement Training & AI Solutions">
-  <meta property="og:description" content="Radinfo Tech is a technology company providing software development, AI solutions, internship programs, placement training, and digital transformation services for students and businesses.">
+  <meta property="og:title" content="Radinfo Tech | Software Deployed & Maintained Portfolio">
+  <meta property="og:description" content="A showcase of live production platforms engineered, deployed, and supported by Radinfo Tech.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://radinfotec.com/">
+  <meta property="og:url" content="https://radinfotec.com/portfolio.html">
   <meta property="og:image" content="https://radinfotec.com/assets/images/logo.png">
   
-  <title>Portfolio | Radinfo Tech</title>
+  <title>Portfolio // Radinfo Tech</title>
   
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Radinfo Tech",
-    "url": "https://radinfotec.com",
-    "logo": "https://radinfotec.com/assets/images/logo-white.png",
-    "description": "Technology company specializing in software development, AI, internships, and placement training."
-  }
-  </script>
-  
-  <link rel="canonical" href="https://radinfotec.com/" />
-  <link rel="icon" type="image/png" href="assets/images/logo-white.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="canonical" href="https://radinfotec.com/portfolio.html" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png?v=3">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
+  <link rel="stylesheet" href="css/style.css?v=2.3">
+  <style>
+    .nav-logo-img { height: 46px !important; width: auto; object-fit: contain; }
+    .portfolio-hero {
+      padding-top: 140px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+  </style>
 </head>
-<body class="loading">
+<body>
 
-  <!-- Page Loader -->
-  <div class="page-loader" id="page-loader">
-    <div class="loader-content">
-      <img src="assets/images/logo-white.png" alt="Radinfo Tech" class="loader-logo">
-      <div class="loader-bar">
-        <div class="loader-bar-inner"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile Overlay -->
-  <div class="mobile-overlay" id="mobile-overlay"></div>
-
-  <!-- Back to Top -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
-
-  <!-- ===== NAVIGATION ===== -->
+  <!-- Navigation -->
   <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" id="nav-logo">
-        <img src="assets/images/logo-white.png" alt="Radinfo Tech Logo">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        <img src="assets/images/logo-tight.png" alt="Radinfo Tech" class="nav-logo-img">
+        <span class="nav-brand-title">Radinfo Tech</span>
+        <span class="nav-tag">Coimbatore, India</span>
       </a>
-      
+
       <div class="nav-links" id="nav-links">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/about.html" class="nav-link">About Us</a>
-        <a href="/services.html" class="nav-link">Services</a>
-        <a href="/portfolio.html" class="nav-link">Portfolio</a>
-        <a href="/contact.html" class="nav-cta">Get in Touch</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#academy" class="nav-link">Training Academy</a>
+        <a href="portfolio.html" class="nav-link active">Portfolio</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
       </div>
-      
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+
+      <div class="nav-actions">
+        <a href="index.html#contact" class="nav-cta-btn">
+          <span>Get in Touch</span>
+          <span>&rarr;</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
-    <section class="hero section" style="padding-top: var(--nav-height); min-height: 40vh; display:flex; align-items:center;">
-    <div class="container"><div class="text-center"><h1 class="section-title">Radinfo Tech <span class="highlight">Portfolio</span></h1></div></div>
-  </section>
-  <section class="section"><div class="container"><p style="color:var(--text-secondary); line-height:1.6; text-align:center;">Discover the software and platforms built by Radinfo Tech.</p></div></section><!-- ===== FOOTER ===== -->
-  <footer class="footer" id="footer">
+  <!-- Hero Header -->
+  <header class="portfolio-hero">
+    <div class="container">
+      <span class="section-label">[SEC 003 // PORTFOLIO ARCHIVE]</span>
+      <h1 class="section-title">Software We've Built &amp; Maintained</h1>
+      <p class="section-subtitle">
+        A comprehensive registry of live production systems, SaaS marketplaces, and autonomous applications engineered by Radinfo Tech.
+      </p>
+    </div>
+  </header>
+
+  <!-- Portfolio Grid Section -->
+  <main class="section" style="padding-top: 50px;">
+    <div class="container">
+      <div class="portfolio-grid">
+        <!-- 1. 52digit -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-52digit.jpg?v=3" alt="52digit ERP Marketplace" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">ERP SaaS Marketplace</span>
+              <h3 class="portfolio-card-title">52digit</h3>
+              <p class="portfolio-card-desc">
+                Comprehensive marketplace for ERP software built for Indian enterprises, covering retail counters, school administration, colleges (NAAC compliance), and food courts.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://52digit.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit 52digit.com &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. Rademics.ai -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-rademics-ai.png?v=3" alt="Rademics.ai Autonomous Agents" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Autonomous AI Agents</span>
+              <h3 class="portfolio-card-title">Rademics.ai</h3>
+              <p class="portfolio-card-desc">
+                Marketplace for multi-purpose autonomous software agents. Specializes in banking exam mastery, university syllabus mapping, and journal-grade publication drafts.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://rademics.ai/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Rademics.ai &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Internship Portal -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-internship.png?v=3" alt="Rademics Internship Portal" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Education Platform</span>
+              <h3 class="portfolio-card-title">Internship Portal</h3>
+              <p class="portfolio-card-desc">
+                Centralized engineering internship management platform with live project enrollment, mentor supervision, progress tracking, and verifiable certification.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://internship.rademics.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Internship Portal &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. Rademics -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-rademics.png?v=3" alt="Rademics Publishing Platform" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Academic Publishing</span>
+              <h3 class="portfolio-card-title">Rademics</h3>
+              <p class="portfolio-card-desc">
+                Comprehensive platform for academic book publishing, international peer-reviewed journals, conference proceedings, and scholarly research support.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://rademics.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Rademics.com &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. Online Courses -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-courses.png?v=3" alt="Rademics Online Courses LMS" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Learning Management</span>
+              <h3 class="portfolio-card-title">Online Courses Platform</h3>
+              <p class="portfolio-card-desc">
+                Advanced technical LMS tailored for PhD, MBA, and engineering certification programs, featuring structured video curricula, live mentor sessions, and assessments.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://onlinecourses.rademics.com/index" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Online Courses &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 7. Publication Mart -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-publicationmart.png?v=3" alt="Publication Mart" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Publishing Services</span>
+              <h3 class="portfolio-card-title">Publication Mart</h3>
+              <p class="portfolio-card-desc">
+                Specialized marketplace and author toolset for book publication workflows, manuscript formatting, ISBN coordination, and academic thesis distribution.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://publicationmart.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Publication Mart &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 8. Laryoh -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-laryoh.png?v=3" alt="Laryoh E-Commerce" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">E-Commerce System</span>
+              <h3 class="portfolio-card-title">Laryoh</h3>
+              <p class="portfolio-card-desc">
+                Full-scale modern apparel e-commerce system featuring high-throughput catalog management, dynamic shopping cart, order tracking, and secure payment processing.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://laryoh.com/index" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Laryoh.com &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 9. InkMyBook -->
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-inkmybook.png?v=3" alt="InkMyBook Freelancing Platform" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Freelance Marketplace</span>
+              <h3 class="portfolio-card-title">InkMyBook</h3>
+              <p class="portfolio-card-desc">
+                Freelancing and gig marketplace connecting verified business clients with talented creative and technical professionals across 700+ service categories.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://www.inkmybook.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit InkMyBook.com &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -85,55 +258,45 @@
             <img src="assets/images/logo-white.png" alt="Radinfo Tech Logo">
           </a>
           <p>
-            Empowering engineers, building careers, and delivering technology solutions from Coimbatore, India. Your partner in software development and engineering education.
+            Radinfo Tech operates as an engineering and software company in Coimbatore, India, developing production software platforms and training next-generation engineers.
           </p>
-          <div class="footer-socials">
-            <a href="#" class="footer-social" aria-label="LinkedIn">in</a>
-            <a href="#" class="footer-social" aria-label="Twitter">𝕏</a>
-            <a href="#" class="footer-social" aria-label="Instagram">📷</a>
-            <a href="#" class="footer-social" aria-label="YouTube">▶</a>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Capabilities</h4>
+          <div class="footer-links">
+            <a href="index.html#services" class="footer-link">Enterprise ERP</a>
+            <a href="index.html#services" class="footer-link">AI Agents</a>
+            <a href="index.html#services" class="footer-link">Cloud DevOps</a>
+            <a href="index.html#academy" class="footer-link">Career Academy</a>
           </div>
         </div>
         
         <div class="footer-column">
-          <h4>Services</h4>
+          <h4>Deployed Platforms</h4>
           <div class="footer-links">
-            <a href="#service-placement" class="footer-link">Placement Training</a>
-            <a href="#service-internship" class="footer-link">Internship Programs</a>
-            <a href="#service-software" class="footer-link">Software Development</a>
-            <a href="#why-us" class="footer-link">Why Choose Us</a>
-          </div>
-        </div>
-        
-        <div class="footer-column">
-          <h4>Platforms</h4>
-          <div class="footer-links">
+            <a href="https://52digit.com/" target="_blank" rel="noopener" class="footer-link">52digit ERP</a>
+            <a href="https://rademics.ai/" target="_blank" rel="noopener" class="footer-link">Rademics.ai</a>
             <a href="https://internship.rademics.com/" target="_blank" rel="noopener" class="footer-link">Internship Portal</a>
             <a href="https://rademics.com/" target="_blank" rel="noopener" class="footer-link">Rademics</a>
             <a href="https://onlinecourses.rademics.com/index" target="_blank" rel="noopener" class="footer-link">Online Courses</a>
-            <a href="https://publicationmart.com/" target="_blank" rel="noopener" class="footer-link">Publication Mart</a>
-            <a href="https://laryoh.com/index" target="_blank" rel="noopener" class="footer-link">Laryoh</a>
-            <a href="https://www.inkmybook.com/" target="_blank" rel="noopener" class="footer-link">InkMyBook</a>
           </div>
         </div>
-        
+
         <div class="footer-column">
-          <h4>Company</h4>
+          <h4>Security &amp; Index</h4>
           <div class="footer-links">
-            <a href="#about" class="footer-link">About Us</a>
-            <a href="#portfolio" class="footer-link">Portfolio</a>
-            <a href="#approach" class="footer-link">Our Approach</a>
-            <a href="#contact" class="footer-link">Contact</a>
+            <a href="/admin" class="footer-link">Admin Access</a>
+            <a href="index.html#contact" class="footer-link">Direct Inquiry</a>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); display: block; margin-top: 8px;">
+              HOSTINGER SSL // PORT 465
+            </span>
           </div>
         </div>
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; <span id="current-year">2026</span> Radinfo Tech. All rights reserved. Coimbatore, Tamil Nadu, India.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-        </div>
+        <p>&copy; 2026 Radinfo Tech. All rights reserved. Coimbatore, Tamil Nadu, India.</p>
       </div>
     </div>
   </footer>
@@ -141,4 +304,3 @@
   <script src="js/main.js"></script>
 </body>
 </html>
-
