@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radinfo Tech - 5 UI/UX Design Directions (Unslopped)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-inter { font-family: 'Inter', sans-serif; }
+    .font-jetbrains { font-family: 'JetBrains Mono', monospace; }
+    .font-spacemono { font-family: 'Space Mono', monospace; }
+
+    /* Transitions */
+    .fade-switch {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    /* Subtle grids */
+    .blueprint-grid {
+      background-size: 28px 28px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    }
+    .terminal-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+
+    /* Marquee animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: 200%;
+      animation: marquee 20s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-[#060608] text-[#E0E0E6] antialiased min-h-screen flex flex-col font-jakarta">
+
+  <!-- ==================== TOP ARCHETYPE SWITCHER BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-[#0C0C12]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-3">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-[#E4294B] shadow-[0_0_10px_rgba(228,41,75,0.7)]"></div>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-white">RADINFO TECH</span>
+          <span class="text-xs text-[#8E8E9E] ml-2 font-jetbrains">5 Distinct Design Concepts</span>
+        </div>
+      </div>
+
+      <!-- 5 Interactive Concept Buttons -->
+      <div class="flex items-center flex-wrap gap-1.5 p-1 bg-[#12121A] rounded-xl border border-white/10 text-xs">
+        <button onclick="selectDesign(1)" id="btn-d1" class="px-3 py-1.5 rounded-lg font-medium transition-all bg-[#E4294B] text-white font-jetbrains">
+          1. Industrial Terminal
+        </button>
+        <button onclick="selectDesign(2)" id="btn-d2" class="px-3 py-1.5 rounded-lg font-medium transition-all text-[#8A8A9C] hover:text-white font-jetbrains">
+          2. Swiss Monolith
+        </button>
+        <button onclick="selectDesign(3)" id="btn-d3" class="px-3 py-1.5 rounded-lg font-medium transition-all text-[#8A8A9C] hover:text-white font-jetbrains">
+          3. Bento Systems
+        </button>
+        <button onclick="selectDesign(4)" id="btn-d4" class="px-3 py-1.5 rounded-lg font-medium transition-all text-[#8A8A9C] hover:text-white font-jetbrains">
+          4. Cybernetic Blueprint
+        </button>
+        <button onclick="selectDesign(5)" id="btn-d5" class="px-3 py-1.5 rounded-lg font-medium transition-all text-[#8A8A9C] hover:text-white font-jetbrains">
+          5. Kinetic Editorial
+        </button>
+      </div>
+
+      <!-- Quick Info Pill -->
+      <div class="hidden xl:flex items-center gap-2 font-jetbrains text-xs text-[#A0A0B2]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+        <span id="active-concept-badge">Concept 1: Dev-Tool Workbench</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== CONCEPT SPEC BAR ==================== -->
+  <aside id="spec-bar" class="bg-[#0F0F16] border-b border-white/5 px-6 sm:px-12 py-2.5 font-jetbrains text-xs text-[#9090A4] flex flex-wrap items-center justify-between gap-4">
+    <!-- Populated by JS -->
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- ==================== CONCEPT 1: INDUSTRIAL TERMINAL ==================== -->
+  <!-- ========================================================================= -->
+  <main id="design-1" class="fade-switch flex-1 w-full flex flex-col bg-[#08080C] terminal-grid">
+    
+    <!-- Nav -->
+    <nav class="border-b border-white/10 px-6 sm:px-12 py-4 flex items-center justify-between bg-[#08080C]/80 backdrop-blur">
+      <div class="flex items-center gap-6">
+        <span class="font-bold text-white tracking-tight text-sm font-jakarta">RADINFO TECH <span class="font-jetbrains text-xs text-[#E4294B] font-normal">[DEV-01]</span></span>
+        <div class="hidden md:flex items-center gap-5 font-jetbrains text-xs text-[#8A8A9C]">
+          <span class="hover:text-white cursor-pointer">/architecture</span>
+          <span class="hover:text-white cursor-pointer">/placement-academy</span>
+          <span class="hover:text-white cursor-pointer">/platforms</span>
+          <span class="hover:text-white cursor-pointer">/console</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="font-jetbrains text-xs text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded border border-[#10B981]/20">● LIVE_OPERATIONAL</span>
+        <a href="#contact" class="px-3.5 py-1.5 rounded bg-white text-black font-semibold text-xs hover:bg-[#E5E5EB]">Connect &rarr;</a>
+      </div>
+    </nav>
+
+    <!-- Split Studio Hero -->
+    <section class="py-16 sm:py-20 px-6 sm:px-12 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 font-jetbrains text-xs text-[#A0A0B2] bg-[#12121A] px-2.5 py-1 rounded border border-white/10">
+          <span class="text-[#E4294B]">●</span>
+          <span>COIMBATORE HUB &bull; 11.0168°N, 76.9558°E</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-white font-jakarta">
+          We engineer scalable software platforms and train the engineers who build them.
+        </h1>
+        <p class="text-sm sm:text-base text-[#9898A8] font-normal leading-relaxed">
+          From multi-tenant ERP suites and autonomous AI agent marketplaces to rigorous, mentor-led placement training across Mechanical, Electrical, and CS engineering.
+        </p>
+        <div class="flex items-center gap-3 pt-2 font-jetbrains text-xs">
+          <a href="#contact" class="px-4 py-2.5 rounded bg-[#E4294B] text-white font-semibold hover:bg-[#F04E6A] shadow-[0_2px_12px_rgba(228,41,75,0.25)]">Deploy System &rarr;</a>
+          <a href="#academy" class="px-4 py-2.5 rounded bg-[#13131D] text-[#C0C0D0] hover:text-white border border-white/10">Academy Tracks</a>
+        </div>
+      </div>
+
+      <!-- Live Interactive Telemetry Console -->
+      <div class="lg:col-span-6">
+        <div class="rounded-xl bg-[#0D0D14] border border-white/10 overflow-hidden shadow-2xl">
+          <div class="px-4 py-3 bg-[#13131D] border-b border-white/5 flex items-center justify-between font-jetbrains text-xs text-[#8A8A9E]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#E4294B]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+              <span class="ml-2 text-white">radinfo-core // live telemetry</span>
+            </div>
+            <span class="text-[11px] text-[#10B981]">STATUS: 200 OK</span>
+          </div>
+          <div class="p-6 font-jetbrains text-xs space-y-3 bg-[#0A0A10]">
+            <div class="text-[#7A7A8E]">// Node: rademics.ai (LangGraph Multi-Agent Team)</div>
+            <div class="p-3 rounded bg-[#101018] border border-white/5 text-[#9E9EAF] space-y-1">
+              <div>&gt; agent.spawn('BankingSyllabusAgent') -> 128k context loaded</div>
+              <div>&gt; agent.generateSimulation() -> Timed Exam Mock v3.2 [PASS]</div>
+              <div class="text-[#10B981]">&gt; Model Consensus: 99.4% &bull; Latency: 184ms</div>
+            </div>
+            <div class="text-[#7A7A8E]">// Node: 52digit.com (Multi-tenant GST Engine)</div>
+            <div class="p-3 rounded bg-[#101018] border border-white/5 text-[#9E9EAF] space-y-1">
+              <div>&gt; ledger.syncTenant('Retail-Cluster-TN') -> ₹14,800.00 GST recorded</div>
+              <div class="text-[#10B981]">&gt; NAAC Academic Evidence Store: Active (4,810 records)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Cards -->
+    <section class="py-16 px-6 sm:px-12 max-w-7xl mx-auto w-full border-t border-white/10 space-y-8">
+      <div class="flex justify-between items-end">
+        <div>
+          <span class="font-jetbrains text-xs text-[#E4294B] uppercase tracking-wider font-semibold">01 // PRODUCTION SUITES</span>
+          <h2 class="text-2xl font-bold text-white mt-1 font-jakarta">Real Platforms We Build & Maintain</h2>
+        </div>
+        <span class="font-jetbrains text-xs text-[#7A7A8E]">HOSTINGER SSL &bull; VERIFIED ACTIVE</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-jetbrains text-xs">
+        <div class="p-6 rounded-xl bg-[#0E0E16] border border-white/10 space-y-3">
+          <div class="text-[#10B981] text-[11px]">● ACTIVE // ERP SAAS</div>
+          <h3 class="text-base font-bold text-white font-jakarta">52digit</h3>
+          <p class="text-[#8E8E9E] leading-relaxed">Comprehensive ERP software built for Indian retail, schools, colleges, and food courts with automated GST billing.</p>
+          <a href="https://52digit.com/" target="_blank" class="inline-block text-[#E4294B] hover:underline pt-2">Visit 52digit.com &rarr;</a>
+        </div>
+        <div class="p-6 rounded-xl bg-[#0E0E16] border border-white/10 space-y-3">
+          <div class="text-[#10B981] text-[11px]">● ACTIVE // AI AGENTS</div>
+          <h3 class="text-base font-bold text-white font-jakarta">Rademics.ai</h3>
+          <p class="text-[#8E8E9E] leading-relaxed">Autonomous multi-agent ecosystem for banking examinations, syllabus mapping, and journal-grade publication drafts.</p>
+          <a href="https://rademics.ai/" target="_blank" class="inline-block text-[#E4294B] hover:underline pt-2">Visit Rademics.ai &rarr;</a>
+        </div>
+        <div class="p-6 rounded-xl bg-[#0E0E16] border border-white/10 space-y-3">
+          <div class="text-[#10B981] text-[11px]">● ACTIVE // CONFERENCES</div>
+          <h3 class="text-base font-bold text-white font-jakarta">Tarbiat</h3>
+          <p class="text-[#8E8E9E] leading-relaxed">Global conference management and discovery network connecting academic events, delegates, and journal proceedings.</p>
+          <a href="https://tarbiat.ac/" target="_blank" class="inline-block text-[#E4294B] hover:underline pt-2">Visit Tarbiat.ac &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ==================== CONCEPT 2: SWISS MONOLITH (INDEX) ================= -->
+  <!-- ========================================================================= -->
+  <main id="design-2" class="fade-switch hidden flex-1 w-full flex flex-col bg-[#050505] font-inter">
+    
+    <!-- Top Ledger Nav -->
+    <nav class="border-b-2 border-white/20 px-6 sm:px-12 py-5 flex items-center justify-between bg-black">
+      <div class="flex items-center gap-8">
+        <span class="font-bold text-lg text-white tracking-tight">RADINFO TECH.</span>
+        <span class="font-spacemono text-xs text-[#808080]">[INDEX // COIMBATORE TAMIL NADU]</span>
+      </div>
+      <div class="flex items-center gap-8 font-spacemono text-xs text-[#A0A0A0]">
+        <span class="text-white">01. ARCHITECTURE</span>
+        <span class="hover:text-white cursor-pointer">02. ACADEMY</span>
+        <span class="hover:text-white cursor-pointer">03. ARCHIVE</span>
+        <span class="px-3 py-1 bg-white text-black font-bold uppercase cursor-pointer hover:bg-[#D5D5D5]">CONTACT</span>
+      </div>
+    </nav>
+
+    <!-- Swiss Hero: Large Scale Typographic Impact -->
+    <section class="border-b-2 border-white/20 px-6 sm:px-12 py-20 bg-black">
+      <div class="max-w-7xl mx-auto space-y-8">
+        <div class="font-spacemono text-xs text-[#FF3B30] uppercase tracking-widest font-bold">
+          [SEC 001 // STATEMENT OF PURPOSE]
+        </div>
+        <h1 class="text-5xl sm:text-7xl font-bold tracking-tight text-white leading-[0.98] uppercase">
+          ENGINEERED SOFTWARE & CORE CAREER ACADEMY.
+        </h1>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-white/10">
+          <div class="lg:col-span-8 text-lg sm:text-xl text-[#B0B0B0] leading-relaxed">
+            Radinfo Tech operates as a dual-engine technology company in Coimbatore, South India. We construct mission-critical software systems while training engineers across Mechanical, Electrical, and Computer Science disciplines for production deployment.
+          </div>
+          <div class="lg:col-span-4 font-spacemono text-xs text-[#808080] space-y-2 border-l border-white/10 pl-6">
+            <div>LOCATION: 11.0168° N, 76.9558° E</div>
+            <div>STATUS: TIER-1 PRODUCTION</div>
+            <div>VERIFIED: HOSTINGER CLOUD</div>
+            <div class="text-white pt-2 font-bold">[ESTABLISHED 2020]</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Index List (Table / Ledger) -->
+    <section class="px-6 sm:px-12 py-16 max-w-7xl mx-auto w-full space-y-6">
+      <div class="font-spacemono text-xs text-[#808080] uppercase tracking-wider pb-3 border-b-2 border-white/20 flex justify-between">
+        <span>INDEX NO. // PLATFORM CATALOG</span>
+        <span>DEPLOYED PRODUCT SPEC</span>
+      </div>
+
+      <div class="divide-y divide-white/10 font-spacemono text-sm">
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-white/[0.03] px-2 transition-colors">
+          <div class="flex items-center gap-6">
+            <span class="text-[#FF3B30] font-bold">001.</span>
+            <span class="font-bold text-white text-lg font-inter">52digit</span>
+            <span class="text-xs text-[#808080] px-2 py-0.5 rounded bg-white/5 border border-white/10">ERP SAAS MARKETPLACE</span>
+          </div>
+          <div class="text-xs text-[#A0A0A0]">RETAIL / EDUCATION / NAAC / GST &bull; <a href="https://52digit.com/" target="_blank" class="text-white hover:underline font-bold">INSPECT &rarr;</a></div>
+        </div>
+
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-white/[0.03] px-2 transition-colors">
+          <div class="flex items-center gap-6">
+            <span class="text-[#FF3B30] font-bold">002.</span>
+            <span class="font-bold text-white text-lg font-inter">Rademics.ai</span>
+            <span class="text-xs text-[#808080] px-2 py-0.5 rounded bg-white/5 border border-white/10">AUTONOMOUS AI AGENTS</span>
+          </div>
+          <div class="text-xs text-[#A0A0A0]">BANKING EXAM MASTERY / SIMULATION &bull; <a href="https://rademics.ai/" target="_blank" class="text-white hover:underline font-bold">INSPECT &rarr;</a></div>
+        </div>
+
+        <div class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-white/[0.03] px-2 transition-colors">
+          <div class="flex items-center gap-6">
+            <span class="text-[#FF3B30] font-bold">003.</span>
+            <span class="font-bold text-white text-lg font-inter">Tarbiat</span>
+            <span class="text-xs text-[#808080] px-2 py-0.5 rounded bg-white/5 border border-white/10">CONFERENCE INFRASTRUCTURE</span>
+          </div>
+          <div class="text-xs text-[#A0A0A0]">GLOBAL SCHOLARLY DISCOVERY & NETWORKING &bull; <a href="https://tarbiat.ac/" target="_blank" class="text-white hover:underline font-bold">INSPECT &rarr;</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ==================== CONCEPT 3: BENTO SYSTEMS GRID ===================== -->
+  <!-- ========================================================================= -->
+  <main id="design-3" class="fade-switch hidden flex-1 w-full flex flex-col bg-[#0A0B10] font-jakarta">
+    
+    <!-- Bento Nav -->
+    <nav class="px-6 sm:px-12 py-4 flex items-center justify-between border-b border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#6366F1] to-[#E4294B] flex items-center justify-center text-white font-bold text-xs">R</div>
+        <span class="font-bold text-white tracking-tight">Radinfo Tech</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-[#181926] hover:bg-[#222436] text-xs font-semibold text-white border border-white/10 transition-colors">Client Portal</a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-[#E4294B] hover:bg-[#F04E6A] text-xs font-semibold text-white transition-colors">Book Consultation &rarr;</a>
+      </div>
+    </nav>
+
+    <!-- Bento Grid Canvas -->
+    <section class="py-12 px-6 sm:px-12 max-w-7xl mx-auto w-full space-y-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        
+        <!-- Big Bento Card (Col 8) -->
+        <div class="md:col-span-8 rounded-2xl bg-[#12131D] border border-white/5 p-8 sm:p-10 flex flex-col justify-between space-y-6 relative overflow-hidden">
+          <div class="space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1C2C] text-xs font-medium text-[#A5B4FC] border border-[#6366F1]/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#6366F1]"></span>
+              Dual-Discipline Engineering Hub
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+              Enterprise software development & engineering career acceleration.
+            </h1>
+            <p class="text-sm sm:text-base text-[#9496A8] leading-relaxed max-w-xl">
+              From ERP market architectures to multi-agent artificial intelligence — built for businesses and taught to engineers in Coimbatore.
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-4">
+            <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-[#EDEDF2]">Work with Us &rarr;</a>
+            <span class="text-xs text-[#808298]">9+ live platforms &bull; 7 engineering disciplines</span>
+          </div>
+        </div>
+
+        <!-- Metric Bento Card (Col 4) -->
+        <div class="md:col-span-4 rounded-2xl bg-[#12131D] border border-white/5 p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-2">
+            <span class="text-xs font-jetbrains text-[#E4294B]">CORE STATISTICS</span>
+            <div class="text-4xl font-bold text-white tracking-tight">100%</div>
+            <p class="text-xs text-[#8F92A8]">Mentor-supervised project learning for Mechanical, CS, and EEE engineering candidates.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#171926] border border-white/5 space-y-2 text-xs font-jetbrains">
+            <div class="text-[#A5B4FC]">ACTIVE DISCIPLINES:</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-[#202236] text-white">MECH</span>
+              <span class="px-2 py-0.5 rounded bg-[#202236] text-white">CS / IT</span>
+              <span class="px-2 py-0.5 rounded bg-[#202236] text-white">EEE</span>
+              <span class="px-2 py-0.5 rounded bg-[#202236] text-white">ECE</span>
+              <span class="px-2 py-0.5 rounded bg-[#202236] text-white">AERO</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bento Product Row (3-Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Bento Platform 1 -->
+        <div class="rounded-2xl bg-[#12131D] border border-white/5 p-6 space-y-4 hover:border-[#6366F1]/30 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-base">52digit</span>
+            <span class="font-jetbrains text-[11px] px-2 py-0.5 rounded bg-[#1C1E2E] text-[#A5B4FC]">ERP Marketplace</span>
+          </div>
+          <p class="text-xs text-[#8A8D9F] leading-relaxed">Multi-product ERP suites configured for retail counters, campus operations, and GST compliance.</p>
+          <a href="https://52digit.com/" target="_blank" class="inline-block text-xs font-semibold text-[#6366F1] hover:underline">52digit.com &rarr;</a>
+        </div>
+
+        <!-- Bento Platform 2 -->
+        <div class="rounded-2xl bg-[#12131D] border border-white/5 p-6 space-y-4 hover:border-[#E4294B]/30 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-base">Rademics.ai</span>
+            <span class="font-jetbrains text-[11px] px-2 py-0.5 rounded bg-[#1C1E2E] text-[#FF6482]">Autonomous Agents</span>
+          </div>
+          <p class="text-xs text-[#8A8D9F] leading-relaxed">Autonomous AI agents orchestrating banking test simulations, syllabus alignment, and academic drafting.</p>
+          <a href="https://rademics.ai/" target="_blank" class="inline-block text-xs font-semibold text-[#E4294B] hover:underline">Rademics.ai &rarr;</a>
+        </div>
+
+        <!-- Bento Platform 3 -->
+        <div class="rounded-2xl bg-[#12131D] border border-white/5 p-6 space-y-4 hover:border-[#10B981]/30 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-base">Tarbiat</span>
+            <span class="font-jetbrains text-[11px] px-2 py-0.5 rounded bg-[#1C1E2E] text-[#34D399]">Conference Hub</span>
+          </div>
+          <p class="text-xs text-[#8A8D9F] leading-relaxed">International conference network supporting event schedules, scholar ticketing, and paper submissions.</p>
+          <a href="https://tarbiat.ac/" target="_blank" class="inline-block text-xs font-semibold text-[#10B981] hover:underline">Tarbiat.ac &rarr;</a>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ==================== CONCEPT 4: CYBERNETIC BLUEPRINT ==================== -->
+  <!-- ========================================================================= -->
+  <main id="design-4" class="fade-switch hidden flex-1 w-full flex flex-col bg-[#090D14] blueprint-grid font-jetbrains">
+    
+    <!-- Blueprint Header -->
+    <nav class="border-b border-[#00F0FF]/15 px-6 sm:px-12 py-3 flex items-center justify-between bg-[#090D14]/90 backdrop-blur">
+      <div class="flex items-center gap-4 text-xs">
+        <span class="font-bold text-white text-sm">RADINFO::SYS</span>
+        <span class="text-[#00F0FF]/70">[SPEC_REV_4.1]</span>
+        <span class="text-[#64748B]">LAT: 11.0168°N // LON: 76.9558°E</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <span class="text-[#00F0FF] px-2 py-0.5 rounded border border-[#00F0FF]/30 bg-[#00F0FF]/5">HOSTINGER_SSL: VERIFIED</span>
+        <span class="text-white bg-[#00F0FF]/20 px-3 py-1 rounded border border-[#00F0FF]/40 cursor-pointer hover:bg-[#00F0FF]/30">EXECUTE &gt;</span>
+      </div>
+    </nav>
+
+    <!-- Schematic Hero -->
+    <section class="py-16 px-6 sm:px-12 max-w-7xl mx-auto w-full space-y-10">
+      <div class="p-8 sm:p-10 rounded-lg bg-[#0C121D] border border-[#00F0FF]/20 relative">
+        <div class="absolute top-3 right-4 text-[11px] text-[#64748B]">// BLOCK: SYSTEM_PRIMARY_ENTRY</div>
+        
+        <div class="space-y-6 max-w-3xl">
+          <div class="text-[#00F0FF] text-xs font-bold">[RADINFO TECHNOLOGY FOUNDRY // COIMBATORE]</div>
+          <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+            INDUSTRIAL SOFTWARE ENGINEERING & CORE TECHNICAL EDUCATION PIPELINE.
+          </h1>
+          <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+            Architecting production SaaS, distributed ERP engines, and autonomous artificial intelligence while training engineers in Mechatronics, Mechanical, EEE, ECE, and Computer Science.
+          </p>
+          <div class="flex items-center gap-4 pt-2 text-xs">
+            <span class="px-4 py-2 rounded bg-[#00F0FF] text-black font-bold cursor-pointer hover:bg-[#4DF4FF]">DEPLOY_PROJECT()</span>
+            <span class="px-4 py-2 rounded bg-[#131B29] text-[#94A3B8] border border-[#00F0FF]/20 cursor-pointer hover:text-white">VIEW_SCHEMATIC()</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic Wireframe Process Flow -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+        
+        <div class="p-6 rounded-lg bg-[#0C121D] border border-[#00F0FF]/15 space-y-3">
+          <div class="text-[#00F0FF] font-bold">┌─ [NODE_01: ERP ARCHITECTURE]</div>
+          <div class="text-white font-bold text-sm">52digit Multi-tenant ERP</div>
+          <p class="text-[#94A3B8] leading-relaxed">Engineered with isolated tenant schemas, automated counter billing, and NAAC college evidence stores.</p>
+          <div class="text-[11px] text-[#64748B]">STATUS: 100% OPERATIONAL &bull; <a href="https://52digit.com/" target="_blank" class="text-[#00F0FF]">52digit.com</a></div>
+        </div>
+
+        <div class="p-6 rounded-lg bg-[#0C121D] border border-[#00F0FF]/15 space-y-3">
+          <div class="text-[#00F0FF] font-bold">┌─ [NODE_02: AGENT ENGINE]</div>
+          <div class="text-white font-bold text-sm">Rademics Autonomous AI</div>
+          <p class="text-[#94A3B8] leading-relaxed">Autonomous multi-agent orchestration for banking exams, automated grading rubrics, and academic research.</p>
+          <div class="text-[11px] text-[#64748B]">STATUS: 100% OPERATIONAL &bull; <a href="https://rademics.ai/" target="_blank" class="text-[#00F0FF]">rademics.ai</a></div>
+        </div>
+
+        <div class="p-6 rounded-lg bg-[#0C121D] border border-[#00F0FF]/15 space-y-3">
+          <div class="text-[#00F0FF] font-bold">┌─ [NODE_03: GLOBAL SUMMIT]</div>
+          <div class="text-white font-bold text-sm">Tarbiat Conference Engine</div>
+          <p class="text-[#94A3B8] leading-relaxed">Conference routing protocol connecting researchers, venue ticket booking, and international journal papers.</p>
+          <div class="text-[11px] text-[#64748B]">STATUS: 100% OPERATIONAL &bull; <a href="https://tarbiat.ac/" target="_blank" class="text-[#00F0FF]">tarbiat.ac</a></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ==================== CONCEPT 5: KINETIC EDITORIAL ====================== -->
+  <!-- ========================================================================= -->
+  <main id="design-5" class="fade-switch hidden flex-1 w-full flex flex-col bg-[#0B0B0E] font-jakarta">
+    
+    <!-- Minimalist Studio Nav -->
+    <nav class="px-6 sm:px-12 py-6 flex items-center justify-between border-b border-white/5">
+      <span class="font-bold text-xl text-white tracking-tight">Radinfo Tech.</span>
+      <div class="flex items-center gap-8 text-xs text-[#8A8A96]">
+        <span class="hover:text-white cursor-pointer transition-colors">Work</span>
+        <span class="hover:text-white cursor-pointer transition-colors">Academy</span>
+        <span class="hover:text-white cursor-pointer transition-colors">About</span>
+        <a href="#contact" class="text-white border-b border-[#E4294B] pb-0.5 hover:text-[#FF6482]">Start a Conversation &rarr;</a>
+      </div>
+    </nav>
+
+    <!-- Marquee Hero Section -->
+    <section class="py-20 px-6 sm:px-12 max-w-7xl mx-auto w-full space-y-12">
+      <div class="space-y-4 max-w-4xl">
+        <span class="text-xs font-jetbrains text-[#E4294B] uppercase tracking-wider font-semibold">Technology Studio & Training Foundry &bull; Coimbatore</span>
+        <h1 class="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.05]">
+          Software engineered with industrial rigor.
+        </h1>
+        <p class="text-base sm:text-lg text-[#9A9AAB] leading-relaxed max-w-2xl">
+          We build platforms for enterprise markets and train the next generation of engineers across software, mechanical, and electrical disciplines.
+        </p>
+      </div>
+
+      <!-- Infinite Marquee Loop for Platforms -->
+      <div class="overflow-hidden py-6 border-y border-white/10 bg-[#0E0E14] rounded-xl">
+        <div class="animate-marquee font-jetbrains text-sm font-semibold tracking-wider text-[#A0A0B2] gap-12 whitespace-nowrap">
+          <span>52DIGIT ERP MARKETPLACE</span>
+          <span class="text-[#E4294B]">✦</span>
+          <span>RADEMICS AUTONOMOUS AGENTS</span>
+          <span class="text-[#E4294B]">✦</span>
+          <span>TARBIAT CONFERENCE NETWORK</span>
+          <span class="text-[#E4294B]">✦</span>
+          <span>PLACEMENT ACADEMY COIMBATORE</span>
+          <span class="text-[#E4294B]">✦</span>
+          <span>52DIGIT ERP MARKETPLACE</span>
+          <span class="text-[#E4294B]">✦</span>
+          <span>RADEMICS AUTONOMOUS AGENTS</span>
+          <span class="text-[#E4294B]">✦</span>
+          <span>TARBIAT CONFERENCE NETWORK</span>
+          <span class="text-[#E4294B]">✦</span>
+        </div>
+      </div>
+
+      <!-- Editorial Feature Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-4">
+        <div class="space-y-4">
+          <div class="text-xs font-jetbrains text-[#8E8E9E]">01 // SOFTWARE DEVELOPMENT</div>
+          <h2 class="text-2xl font-bold text-white">Custom SaaS, Enterprise ERP & AI Workflows</h2>
+          <p class="text-sm text-[#8E8E9E] leading-relaxed">
+            High-availability web applications, multi-tenant databases, and LangGraph agent pipelines built to solve authentic enterprise challenges.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <div class="text-xs font-jetbrains text-[#8E8E9E]">02 // TECHNICAL PLACEMENT ACADEMY</div>
+          <h2 class="text-2xl font-bold text-white">Project-Based Engineering Careers</h2>
+          <p class="text-sm text-[#8E8E9E] leading-relaxed">
+            Dedicated training and internship curriculum covering Mechanical, Mechatronics, Electrical, CS, and Aeronautical engineering.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== INTERACTION LOGIC ==================== -->
+  <script>
+    const conceptData = {
+      1: {
+        name: "1. Industrial Precision Terminal",
+        badge: "Dev-Tool Workbench (Split Studio)",
+        palette: "Obsidian Void (#08080C) • Graphite Card (#0E0E16) • Single Crimson (#E4294B)",
+        type: "Plus Jakarta Sans (Display) + JetBrains Mono (Metadata & Code)",
+        strength: "Shows live real-time code/telemetry. Eliminates all AI buzzwords with authentic technical depth."
+      },
+      2: {
+        name: "2. Swiss International Index",
+        badge: "Architectural Ledger & Brutalist Monolith",
+        palette: "Pure Void (#050505) • Stark White (#FFFFFF) • Signal Red (#FF3B30)",
+        type: "Inter / Geist (Heavy Headline) + Space Mono (Catalog Specs)",
+        strength: "Zero decoration, maximum typographic confidence. Reads like a prestigious engineering institution."
+      },
+      3: {
+        name: "3. Bento Systems Grid",
+        badge: "Tactile Modular Product Showcase",
+        palette: "Dark Slate (#0A0B10) • Raised Indigo-Gray (#12131D) • Accent (#6366F1 / #E4294B)",
+        type: "Plus Jakarta Sans + JetBrains Mono",
+        strength: "Extremely product-dense. Perfect for showcasing metrics, multiple platforms, and student streams together."
+      },
+      4: {
+        name: "4. Cybernetic Blueprint",
+        badge: "Engineering Schematic & Hardware Wireframe",
+        palette: "Deep Blueprint Navy (#090D14) • Electric Cyan (#00F0FF) • Safety Coral",
+        type: "JetBrains Mono & Chivo Mono throughout",
+        strength: "Visually unifies software with mechanical & electrical hardware engineering disciplines."
+      },
+      5: {
+        name: "5. Kinetic Editorial Marquee",
+        badge: "Prestige Technology Studio & Infinite Flow",
+        palette: "Filmic Dark (#0B0B0E) • Warm Neutral (#EDECE8) • Studio Crimson (#E4294B)",
+        type: "Syne / Display Grotesque + JetBrains Mono",
+        strength: "High visual memorability. Marquee ticker dynamically presents your product portfolio in continuous motion."
+      }
+    };
+
+    function selectDesign(id) {
+      // Hide all designs
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById('design-' + i);
+        const btn = document.getElementById('btn-d' + i);
+        if (el) el.classList.add('hidden');
+        if (btn) {
+          btn.className = 'px-3 py-1.5 rounded-lg font-medium transition-all text-[#8A8A9C] hover:text-white font-jetbrains';
+        }
+      }
+
+      // Show selected design
+      const activeEl = document.getElementById('design-' + id);
+      const activeBtn = document.getElementById('btn-d' + id);
+      if (activeEl) activeEl.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.className = 'px-3 py-1.5 rounded-lg font-medium transition-all bg-[#E4294B] text-white font-jetbrains';
+      }
+
+      // Update spec bar
+      const info = conceptData[id];
+      document.getElementById('active-concept-badge').textContent = info.badge;
+      document.getElementById('spec-bar').innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-white font-bold">${info.name}</span>
+          <span class="text-[#7A7A8E]">|</span>
+          <span><strong>Palette:</strong> ${info.palette}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span><strong>Typography:</strong> ${info.type}</span>
+          <span class="text-[#7A7A8E]">|</span>
+          <span class="text-[#10B981]">${info.strength}</span>
+        </div>
+      `;
+    }
+
+    // Initialize with Design 1
+    selectDesign(1);
+  </script>
+</body>
+</html>

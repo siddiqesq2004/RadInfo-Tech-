@@ -9,6 +9,20 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       loader?.classList.add('hidden');
       document.body.classList.remove('loading');
+
+      // Scroll to target section if URL contains a hash
+      if (window.location.hash && window.location.hash.length > 1) {
+        try {
+          const hashTarget = document.querySelector(window.location.hash);
+          if (hashTarget) {
+            const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 90;
+            const top = hashTarget.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        } catch (err) {
+          // Ignore invalid selector
+        }
+      }
     }, 800);
   });
 
@@ -19,6 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function handleScroll() {
     const scrollY = window.scrollY;
+
+    // Story scroll progress bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    if (scrollProgress) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+    }
 
     // Navbar background
     if (scrollY > 50) {
@@ -87,53 +109,69 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Smooth Scrolling for Anchor Links ---
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (target) {
-        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 80;
-        const top = target.offsetTop - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#' || href === '#!') return;
+      try {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 90;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+          if (history.pushState) {
+            history.pushState(null, '', href);
+          }
+        }
+      } catch (err) {
+        // Ignore invalid selector
       }
     });
   });
 
-  // --- Intersection Observer for Reveal Animations ---
-  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  // --- Story Revealing Scroll Observer ---
+  const storyElements = document.querySelectorAll('.story-reveal, .reveal');
   
-  const revealObserver = new IntersectionObserver((entries) => {
+  const storyObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
+        // If this element contains counter elements, animate them too
+        const childCounters = entry.target.querySelectorAll('[data-target]');
+        childCounters.forEach(c => animateCounter(c));
+        storyObserver.unobserve(entry.target);
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
   });
 
-  revealElements.forEach(el => revealObserver.observe(el));
+  storyElements.forEach(el => storyObserver.observe(el));
 
-  // --- Counter Animation ---
+  // --- Dynamic Number Counter Animation Engine ---
   function animateCounter(el) {
-    const target = parseInt(el.getAttribute('data-target'));
+    if (el.dataset.animated === 'true') return;
+    el.dataset.animated = 'true';
+    const target = parseFloat(el.getAttribute('data-target')) || 0;
     const suffix = el.getAttribute('data-suffix') || '';
-    const duration = 2000;
-    const start = 0;
+    const prefix = el.getAttribute('data-prefix') || '';
+    const decimals = parseInt(el.getAttribute('data-decimals')) || (target % 1 !== 0 ? 1 : 0);
+    const duration = parseInt(el.getAttribute('data-duration')) || 1700;
     const startTime = performance.now();
 
-    function update(currentTime) {
-      const elapsed = currentTime - startTime;
+    function update(now) {
+      const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(start + (target - start) * eased);
-      
-      el.textContent = current + suffix;
-      
+      // Smooth ease-out exponential curve: fast launch, elegant deceleration
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const val = target * eased;
+      el.textContent = prefix + (decimals > 0 ? val.toFixed(decimals) : Math.round(val)) + suffix;
+
       if (progress < 1) {
         requestAnimationFrame(update);
+      } else {
+        el.textContent = prefix + (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
       }
     }
 
@@ -148,66 +186,37 @@ document.addEventListener('DOMContentLoaded', () => {
         counterObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.15 });
 
-  counterElements.forEach(el => counterObserver.observe(el));
-
-  // --- Hero Particles ---
-  function createParticles() {
-    const container = document.querySelector('.hero-particles');
-    if (!container) return;
-
-    const particleCount = 25;
-    
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.classList.add('particle');
-      
-      const size = Math.random() * 4 + 2;
-      const left = Math.random() * 100;
-      const delay = Math.random() * 15;
-      const duration = Math.random() * 10 + 10;
-      const opacity = Math.random() * 0.4 + 0.1;
-      
-      particle.style.cssText = `
-        width: ${size}px;
-        height: ${size}px;
-        left: ${left}%;
-        animation-delay: ${delay}s;
-        animation-duration: ${duration}s;
-        opacity: ${opacity};
-        background: ${Math.random() > 0.5 ? 'var(--crimson)' : 'var(--pink-accent)'};
-      `;
-      
-      container.appendChild(particle);
+  counterElements.forEach(el => {
+    if (el.closest('.hero-metrics-strip')) {
+      // Defer to hero loader reveal
+    } else {
+      counterObserver.observe(el);
     }
+  });
+
+  // Trigger hero counters right as loader fades out
+  setTimeout(() => {
+    document.querySelectorAll('.hero-metrics-strip [data-target]').forEach(animateCounter);
+  }, 950);
+
+  // --- Hero Particles: Disabled for clean, unslopped aesthetic ---
+  function createParticles() {
+    // Kept clean & quiet
   }
 
-  createParticles();
-
-  // --- Tilt effect on portfolio cards ---
-  const tiltCards = document.querySelectorAll('.portfolio-card, .service-card');
-
-  tiltCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = (y - centerY) / 20;
-      const rotateY = (centerX - x) / 20;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
+  // --- Subtle card hover interaction ---
+  const cards = document.querySelectorAll('.portfolio-card, .service-card');
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease';
     });
   });
 
   // --- Contact Form Handling ---
   const contactForm = document.getElementById('contact-form');
+  const formFeedback = document.getElementById('form-feedback');
   
   contactForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -215,7 +224,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = contactForm.querySelector('.btn-submit');
     const originalText = btn.innerHTML;
     
-    btn.innerHTML = '<span>Sending...</span>';
+    // Validate inputs
+    const nameInput = contactForm.querySelector('[name="name"]');
+    const emailInput = contactForm.querySelector('[name="email"]');
+    const phoneInput = contactForm.querySelector('[name="phone"]');
+    const countryCodeInput = contactForm.querySelector('[name="country_code"]');
+    const interestInput = contactForm.querySelector('[name="interest"]');
+    const messageInput = contactForm.querySelector('[name="message"]');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+    const phone = phoneInput ? phoneInput.value.trim() : '';
+    const countryCode = countryCodeInput ? countryCodeInput.value.trim() : '+91';
+    const interest = interestInput ? interestInput.value : '';
+    const message = messageInput ? messageInput.value.trim() : '';
+
+    if (!name || !email || !phone || !interest || !message) {
+      if (formFeedback) {
+        formFeedback.className = 'form-feedback show-error';
+        formFeedback.innerHTML = '<strong>All fields are mandatory.</strong> Please complete your name, email, phone number, service required, and message.';
+      }
+      return;
+    }
+
+    if (formFeedback) {
+      formFeedback.className = 'form-feedback';
+      formFeedback.textContent = '';
+    }
+
+    btn.innerHTML = '<span>Sending Message...</span>';
     btn.disabled = true;
 
     try {
@@ -229,30 +266,35 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (result.status === 'success') {
         btn.innerHTML = '<span>✓ Message Sent!</span>';
-        btn.style.background = '#22c55e';
+        btn.style.background = '#10B981';
+        if (formFeedback) {
+          formFeedback.className = 'form-feedback show-success';
+          formFeedback.innerHTML = `<strong>Inquiry Received Successfully!</strong> We have sent a confirmation email to <u>${email}</u>. Our team will contact you shortly via <u>${countryCode} ${phone}</u>.`;
+        }
         contactForm.reset();
       } else {
-        btn.innerHTML = '<span>✕ Failed to send</span>';
-        btn.style.background = '#e11d48';
+        btn.innerHTML = '<span>✕ Please Check Fields</span>';
+        btn.style.background = '#E4294B';
+        if (formFeedback) {
+          formFeedback.className = 'form-feedback show-error';
+          formFeedback.innerHTML = `<strong>Submission note:</strong> ${result.message || 'Please check your information and try again.'}`;
+        }
       }
     } catch (error) {
-      btn.innerHTML = '<span>✕ Error occurred</span>';
-      btn.style.background = '#e11d48';
+      btn.innerHTML = '<span>✕ Submission Error</span>';
+      btn.style.background = '#E4294B';
+      if (formFeedback) {
+        formFeedback.className = 'form-feedback show-error';
+        formFeedback.innerHTML = '<strong>Network error:</strong> Could not submit form. Please check your connection or email us directly at <a href="mailto:info@radinfotec.com" style="color:inherit; text-decoration:underline;">info@radinfotec.com</a>.';
+      }
     }
     
     setTimeout(() => {
       btn.innerHTML = originalText;
       btn.style.background = '';
       btn.disabled = false;
-    }, 3000);
+    }, 4500);
   });
-
-  // --- Typing effect for hero subtitle ---
-  const heroDesc = document.querySelector('.hero-description');
-  if (heroDesc) {
-    const text = heroDesc.textContent;
-    heroDesc.style.opacity = '1';
-  }
 
   // --- Magnetic button effect ---
   document.querySelectorAll('.btn-primary').forEach(btn => {

@@ -1,0 +1,4 @@
+# These files hold live passwords. Never commit them to this public repo.
+db.php
+smtp_mailer.php
+admin/auth.php

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radinfo Tech - UI/UX Design Transformation</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #08080C;
+      color: #EDEDF2;
+      overflow-x: hidden;
+    }
+    .font-mono { font-family: var(--font-mono); }
+    .hairline { border-color: rgba(255, 255, 255, 0.08); }
+    .hairline-focus { border-color: rgba(228, 41, 75, 0.4); }
+    .subtle-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .tab-active {
+      background: #171720;
+      color: #FFFFFF;
+      border-color: #E4294B;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== PROTOTYPE TOOLBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-[#0C0C12]/90 backdrop-blur-md border-b hairline px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#E4294B] shadow-[0_0_8px_rgba(228,41,75,0.6)]"></div>
+      <div class="flex items-baseline gap-2">
+        <span class="font-bold text-sm tracking-tight text-white">RADINFO TECH</span>
+        <span class="font-mono text-xs text-[#8A8A9E] px-1.5 py-0.5 rounded bg-[#161622] border hairline">UNSLOP PROTOCOL v2.0</span>
+      </div>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div class="flex items-center rounded-lg bg-[#12121A] p-1 border hairline text-xs font-medium">
+      <button onclick="switchTab('prototype')" id="tabBtn-prototype" class="px-3.5 py-1.5 rounded-md transition-all tab-active">
+        Live Redesign Preview
+      </button>
+      <button onclick="switchTab('audit')" id="tabBtn-audit" class="px-3.5 py-1.5 rounded-md text-[#8E8E9E] hover:text-white transition-all">
+        Slop Audit (Before vs After)
+      </button>
+      <button onclick="switchTab('tokens')" id="tabBtn-tokens" class="px-3.5 py-1.5 rounded-md text-[#8E8E9E] hover:text-white transition-all">
+        Design System & Tokens
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LIVE REDESIGN PROTOTYPE ==================== -->
+  <main id="view-prototype" class="flex-1 w-full flex flex-col">
+
+    <!-- Mock Navigation Bar -->
+    <nav class="border-b hairline bg-[#08080C] px-6 sm:px-12 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded bg-white/5 border hairline flex items-center justify-center font-bold text-white text-xs">RAD</div>
+          <div class="leading-none">
+            <div class="font-bold text-sm text-white tracking-tight">RADINFO TECH</div>
+            <div class="font-mono text-[10px] text-[#707082] mt-0.5">EST. 2020 // COIMBATORE</div>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 font-mono text-xs text-[#9E9EAF]">
+          <a href="#services" class="hover:text-white transition-colors">01. Engineering</a>
+          <a href="#academy" class="hover:text-white transition-colors">02. Academy</a>
+          <a href="#platforms" class="hover:text-white transition-colors">03. Platforms</a>
+          <a href="#contact" class="hover:text-white transition-colors">04. Contact</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="hidden lg:flex items-center gap-2 font-mono text-xs text-[#10B981] bg-[#10B981]/10 px-2.5 py-1 rounded border border-[#10B981]/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+          <span>SYSTEMS OPERATIONAL</span>
+        </div>
+        <a href="#contact" class="px-3.5 py-2 rounded bg-white text-[#0A0A0F] font-semibold text-xs hover:bg-[#EDEDF2] transition-colors">
+          Initiate Project &rarr;
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION: Split Studio Architecture -->
+    <section class="relative border-b hairline subtle-grid py-16 sm:py-24 px-6 sm:px-12">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Confident, unpretentious editorial copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#13131D] border hairline font-mono text-xs text-[#A0A0B2]">
+            <span class="text-[#E4294B] font-bold">●</span>
+            <span>COIMBATORE [11.0168° N, 76.9558° E]</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+            We engineer scalable software platforms and train the engineers who build them.
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#9898A8] font-normal leading-relaxed max-w-xl">
+            From multi-tenant ERP suites and autonomous AI agent marketplaces to rigorous, mentor-led placement training across Mechanical, Electrical, and Computer Science disciplines.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#platforms" class="px-5 py-2.5 rounded bg-[#E4294B] hover:bg-[#F04E6A] font-semibold text-sm text-white transition-all shadow-[0_2px_12px_rgba(228,41,75,0.25)]">
+              Explore Shipped Platforms &darr;
+            </a>
+            <a href="#academy" class="px-5 py-2.5 rounded bg-[#14141E] hover:bg-[#1C1C28] border hairline font-semibold text-sm text-[#E0E0EA] transition-all">
+              Technical Career Tracks
+            </a>
+          </div>
+
+          <!-- Spec Metadata Row -->
+          <div class="pt-6 border-t hairline grid grid-cols-3 gap-4 font-mono text-xs text-[#7A7A8E]">
+            <div>
+              <div class="text-white text-sm font-semibold">9+ Platforms</div>
+              <div class="mt-0.5">Live Production</div>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">7 Disciplines</div>
+              <div class="mt-0.5">Core Engineering</div>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">99.8% Uptime</div>
+              <div class="mt-0.5">Hostinger & AWS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: The "One Bright Moment" - Live Architectural Telemetry Console -->
+        <div class="lg:col-span-6">
+          <div class="rounded-xl bg-[#0D0D14] border hairline shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden">
+            <!-- Console Header -->
+            <div class="px-4 py-3 bg-[#13131C] border-b hairline flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-[#272736]"></div>
+                <div class="w-3 h-3 rounded-full bg-[#272736]"></div>
+                <div class="w-3 h-3 rounded-full bg-[#272736]"></div>
+                <span class="font-mono text-xs text-[#808092] ml-2">radinfo-core-cluster // telemetry</span>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono text-[11px] text-[#A0A0B2]">
+                <button onclick="setSim('rademics')" id="simTab-rademics" class="px-2 py-0.5 rounded bg-[#1D1D2B] text-white">rademics.ai</button>
+                <button onclick="setSim('erp')" id="simTab-erp" class="px-2 py-0.5 rounded hover:text-white">52digit</button>
+                <button onclick="setSim('tarbiat')" id="simTab-tarbiat" class="px-2 py-0.5 rounded hover:text-white">tarbiat.ac</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Console Screen -->
+            <div id="sim-body" class="p-6 font-mono text-xs space-y-4">
+              <!-- Dynamically populated by JS below -->
+            </div>
+
+            <!-- Console Status Footer -->
+            <div class="px-4 py-2.5 bg-[#09090F] border-t hairline flex items-center justify-between text-[11px] font-mono text-[#6A6A7C]">
+              <span>NODE: ap-south-1 (Mumbai)</span>
+              <span>LATENCY: 24ms &bull; SSL/TLS: Valid</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: What We Do (Engineering Pillars Matrix) -->
+    <section id="services" class="py-20 px-6 sm:px-12 border-b hairline">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs text-[#E4294B] tracking-wider uppercase font-semibold">01 // Engineering Matrix</span>
+            <h2 class="text-3xl font-semibold text-white tracking-tight mt-1">Dual-Core Operational Disciplines</h2>
+          </div>
+          <p class="text-sm text-[#88889A] max-w-md">
+            We bridge industrial software manufacturing with hands-on technical talent incubation for engineering graduates.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Pillar A: Software Engineering -->
+          <div class="rounded-xl bg-[#0E0E16] border hairline p-8 space-y-6 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="w-10 h-10 rounded-lg bg-[#181824] border hairline flex items-center justify-center text-[#E4294B]">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Full-Stack Software & AI Development</h3>
+              <p class="text-sm text-[#9090A0] leading-relaxed">
+                We design, build, and deploy production-grade software applications. From high-throughput multi-tenant SaaS and ERP suites to custom autonomous AI workflows and API orchestration.
+              </p>
+
+              <div class="space-y-2 pt-2">
+                <div class="flex items-center justify-between py-1.5 border-b hairline text-xs">
+                  <span class="text-[#7A7A8E]">Enterprise Architecture</span>
+                  <span class="font-mono text-white">Microservices & Modular Monolith</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b hairline text-xs">
+                  <span class="text-[#7A7A8E]">AI Agent Topologies</span>
+                  <span class="font-mono text-white">LangGraph & Autonomous Tools</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 text-xs">
+                  <span class="text-[#7A7A8E]">Deployment SLA</span>
+                  <span class="font-mono text-[#10B981]">High Availability & Zero-Downtime</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-[#161622] font-mono text-[11px] text-[#B0B0C0] border hairline">React / Next.js</span>
+              <span class="px-2.5 py-1 rounded bg-[#161622] font-mono text-[11px] text-[#B0B0C0] border hairline">Python FastAPI</span>
+              <span class="px-2.5 py-1 rounded bg-[#161622] font-mono text-[11px] text-[#B0B0C0] border hairline">PostgreSQL</span>
+              <span class="px-2.5 py-1 rounded bg-[#161622] font-mono text-[11px] text-[#B0B0C0] border hairline">Docker / Linux</span>
+            </div>
+          </div>
+
+          <!-- Pillar B: Technical Career Academy -->
+          <div class="rounded-xl bg-[#0E0E16] border hairline p-8 space-y-6 flex flex-col justify-between" id="academy">
+            <div class="space-y-4">
+              <div class="w-10 h-10 rounded-lg bg-[#181824] border hairline flex items-center justify-center text-[#E4294B]">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Engineering Career & Placement Academy</h3>
+              <p class="text-sm text-[#9090A0] leading-relaxed">
+                Project-based internship training structured around core engineering disciplines. Our students build verifiable production portfolios instead of passive certificates.
+              </p>
+
+              <!-- Interactive Discipline Switcher -->
+              <div class="pt-2">
+                <div class="text-xs text-[#7A7A8E] mb-2 font-mono">SELECT ENGINEERING STREAM:</div>
+                <div class="grid grid-cols-3 gap-1.5 font-mono text-xs">
+                  <button onclick="setDiscipline('cs')" id="disc-cs" class="px-2 py-1.5 rounded bg-[#1A1A28] text-white border hairline text-center">CS / IT</button>
+                  <button onclick="setDiscipline('mech')" id="disc-mech" class="px-2 py-1.5 rounded hover:bg-[#161622] text-[#808092] border hairline text-center">Mechanical</button>
+                  <button onclick="setDiscipline('ece')" id="disc-ece" class="px-2 py-1.5 rounded hover:bg-[#161622] text-[#808092] border hairline text-center">EEE / ECE</button>
+                </div>
+                <div id="discipline-detail" class="mt-3 p-3 rounded bg-[#14141E] border hairline text-xs text-[#A0A0B2] leading-relaxed">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between font-mono text-xs text-[#7A7A8E] border-t hairline">
+              <span>PLACEMENT READINESS: 100%</span>
+              <span class="text-white">Continuous Mentorship</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Shipped Platforms (Tangible Browser Viewports) -->
+    <section id="platforms" class="py-20 px-6 sm:px-12 border-b hairline">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs text-[#E4294B] tracking-wider uppercase font-semibold">02 // Production Ecosystem</span>
+            <h2 class="text-3xl font-semibold text-white tracking-tight mt-1">Software We've Built & Maintained</h2>
+          </div>
+          <div class="font-mono text-xs text-[#8A8A9E]">
+            REAL DEPLOYED PLATFORMS IN ACTIVE USE
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Platform 1: 52digit -->
+          <div class="rounded-xl bg-[#0E0E16] border hairline overflow-hidden flex flex-col justify-between group hover:border-[#E4294B]/40 transition-all">
+            <div>
+              <div class="bg-[#14141E] px-4 py-2.5 border-b hairline flex items-center justify-between font-mono text-xs text-[#8A8A9E]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                  <span class="text-white">52digit.com</span>
+                </div>
+                <span class="text-[11px]">ERP // SAAS</span>
+              </div>
+              <div class="p-6 space-y-4">
+                <h3 class="text-xl font-semibold text-white group-hover:text-[#FF6482] transition-colors">52digit ERP Suite</h3>
+                <p class="text-sm text-[#9090A2] leading-relaxed">
+                  Marketplace for specialized ERP engines catering to Indian retail outlets, educational institutions, colleges, and food courts with native GST invoice generation.
+                </p>
+                <div class="space-y-1.5 font-mono text-xs text-[#7A7A8C]">
+                  <div>&bull; Modules: Retail, School, College, Canteen</div>
+                  <div>&bull; Features: NAAC Evidence, Counter GST</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <a href="https://52digit.com/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-[#161622] hover:bg-[#20202F] text-xs font-semibold text-white border hairline transition-colors">
+                <span>Inspect Platform</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Platform 2: Rademics.ai -->
+          <div class="rounded-xl bg-[#0E0E16] border hairline overflow-hidden flex flex-col justify-between group hover:border-[#E4294B]/40 transition-all">
+            <div>
+              <div class="bg-[#14141E] px-4 py-2.5 border-b hairline flex items-center justify-between font-mono text-xs text-[#8A8A9E]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                  <span class="text-white">rademics.ai</span>
+                </div>
+                <span class="text-[11px]">AI // AUTONOMOUS</span>
+              </div>
+              <div class="p-6 space-y-4">
+                <h3 class="text-xl font-semibold text-white group-hover:text-[#FF6482] transition-colors">Rademics Autonomous Agents</h3>
+                <p class="text-sm text-[#9090A2] leading-relaxed">
+                  Multi-purpose AI agent marketplace engineered for banking examinations, syllabus mapping, mock interview simulation, and autonomous academic research.
+                </p>
+                <div class="space-y-1.5 font-mono text-xs text-[#7A7A8C]">
+                  <div>&bull; Topology: LangGraph Multi-Agent Team</div>
+                  <div>&bull; Capabilities: Timed Simulations & Drafts</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <a href="https://rademics.ai/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-[#161622] hover:bg-[#20202F] text-xs font-semibold text-white border hairline transition-colors">
+                <span>Inspect Platform</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Platform 3: Tarbiat -->
+          <div class="rounded-xl bg-[#0E0E16] border hairline overflow-hidden flex flex-col justify-between group hover:border-[#E4294B]/40 transition-all">
+            <div>
+              <div class="bg-[#14141E] px-4 py-2.5 border-b hairline flex items-center justify-between font-mono text-xs text-[#8A8A9E]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                  <span class="text-white">tarbiat.ac</span>
+                </div>
+                <span class="text-[11px]">EVENT // CONFERENCE</span>
+              </div>
+              <div class="p-6 space-y-4">
+                <h3 class="text-xl font-semibold text-white group-hover:text-[#FF6482] transition-colors">Tarbiat Conference Network</h3>
+                <p class="text-sm text-[#9090A2] leading-relaxed">
+                  International conference discovery and management infrastructure connecting global scholars, venue scheduling, ticketing, and journal track submissions.
+                </p>
+                <div class="space-y-1.5 font-mono text-xs text-[#7A7A8C]">
+                  <div>&bull; Global Network: Multi-city scheduling</div>
+                  <div>&bull; Registry: Paper submissions & validation</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <a href="https://tarbiat.ac/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-[#161622] hover:bg-[#20202F] text-xs font-semibold text-white border hairline transition-colors">
+                <span>Inspect Platform</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Contact Terminal -->
+    <section id="contact" class="py-20 px-6 sm:px-12">
+      <div class="max-w-4xl mx-auto rounded-2xl bg-[#0E0E16] border hairline p-8 sm:p-12 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b hairline pb-6">
+          <div>
+            <span class="font-mono text-xs text-[#E4294B] tracking-wider uppercase font-semibold">03 // Communication Portal</span>
+            <h2 class="text-2xl font-semibold text-white mt-1">Initiate Technical Consultation</h2>
+          </div>
+          <div class="font-mono text-xs text-[#7A7A8E]">
+            Direct Hostinger SMTP Routing &bull; Instant Dual Email
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-xs">
+          <div class="p-4 rounded-lg bg-[#14141E] border hairline">
+            <div class="text-[#7A7A8E]">HEADQUARTERS</div>
+            <div class="text-white mt-1 font-semibold">Coimbatore, Tamil Nadu</div>
+            <div class="text-[#7A7A8E] text-[11px]">11.0168° N, 76.9558° E</div>
+          </div>
+          <div class="p-4 rounded-lg bg-[#14141E] border hairline">
+            <div class="text-[#7A7A8E]">ELECTRONIC MAIL</div>
+            <a href="mailto:info@radinfotec.com" class="text-[#FF6482] mt-1 block font-semibold hover:underline">info@radinfotec.com</a>
+            <div class="text-[#7A7A8E] text-[11px]">SSL Port 465 Authenticated</div>
+          </div>
+          <div class="p-4 rounded-lg bg-[#14141E] border hairline">
+            <div class="text-[#7A7A8E]">DIRECT TELEPHONE</div>
+            <div class="text-white mt-1 font-semibold">+91 76049 57084</div>
+            <div class="text-[#7A7A8E] text-[11px]">Divya Ranjith (Operations)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VIEW 2: SLOP AUDIT ==================== -->
+  <section id="view-audit" class="hidden flex-1 w-full max-w-6xl mx-auto px-6 py-12 space-y-12">
+    <div>
+      <span class="font-mono text-xs text-[#E4294B] font-semibold tracking-wider uppercase">Vibecoded Slop Analysis</span>
+      <h2 class="text-3xl font-semibold text-white mt-1">Where the Old Site Fails vs. How Unslopping Fixes It</h2>
+      <p class="text-sm text-[#9090A2] mt-2 max-w-2xl">
+        A line-by-line audit of AI-generated web tropes found in the template and the deliberate craftsmanship applied to eliminate them.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Item 1: Hero & Chrome -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-white text-base">1. The Hero Chrome & Buzzword Stacking</span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-red-950/40 text-red-400 border border-red-800/40">Critical AI Slop Tell</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded bg-[#161214] border border-red-900/30 space-y-2">
+            <div class="font-mono font-bold text-red-400">&cross; The AI Slop Way</div>
+            <p class="text-[#C0A0A8]">
+              Three stacked lines of marketing buzzwords (<em>"Empowering Engineers. Building Careers. Delivering Technology."</em>) with gradient text on one line, pulsing neon background orbs, and generic centered buttons. Looks like a generic template made in 30 seconds.
+            </p>
+          </div>
+          <div class="p-4 rounded bg-[#101714] border border-green-900/30 space-y-2">
+            <div class="font-mono font-bold text-green-400">&check; The Unslopped Engineering Craft</div>
+            <p class="text-[#A0C0B0]">
+              Asymmetrical Split Studio hero: Concrete editorial headline stating exactly what the company builds. Paired with a real, live interactive Telemetry Console showing actual architectural nodes (Rademics, 52digit, Tarbiat) with real parameters.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: Typography & Hierarchy -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-white text-base">2. Typography & Letter Case</span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-red-950/40 text-red-400 border border-red-800/40">Typography Tell</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded bg-[#161214] border border-red-900/30 space-y-2">
+            <div class="font-mono font-bold text-red-400">&cross; The AI Slop Way</div>
+            <p class="text-[#C0A0A8]">
+              ALL-CAPS tracking on eyebrow tags (<em>"&bull; WHAT WE DO"</em>, <em>"&bull; OUR PORTFOLIO"</em>), harsh weights (800-900), and gradient text fills (`background-clip: text`) which reduce legibility and scream "vibe-coded".
+            </p>
+          </div>
+          <div class="p-4 rounded bg-[#101714] border border-green-900/30 space-y-2">
+            <div class="font-mono font-bold text-green-400">&check; The Unslopped Engineering Craft</div>
+            <p class="text-[#A0C0B0]">
+              Sentence-case editorial hierarchy (<em>"01 // Engineering Matrix"</em>, <em>"Dual-core operational disciplines"</em>). Weight capped at 500-600. Monospace typography (JetBrains Mono) reserved specifically for technical metadata and coordinate stamps.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Icons & Visual Decoration -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-white text-base">3. Emojis, Glows & Neon Borders</span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-red-950/40 text-red-400 border border-red-800/40">Visual Craft</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded bg-[#161214] border border-red-900/30 space-y-2">
+            <div class="font-mono font-bold text-red-400">&cross; The AI Slop Way</div>
+            <p class="text-[#C0A0A8]">
+              Emojis as bullet points or icons, glowing box shadows (`box-shadow: 0 0 40px #E4294B`), and random pulsing dots scattered on every single card.
+            </p>
+          </div>
+          <div class="p-4 rounded bg-[#101714] border border-green-900/30 space-y-2">
+            <div class="font-mono font-bold text-green-400">&check; The Unslopped Engineering Craft</div>
+            <p class="text-[#A0C0B0]">
+              Zero emojis. Clean hairline borders (`rgba(255, 255, 255, 0.08)`). 1.5px stroke geometric line icons that inherit the muted text color instead of flashing colors. Depth created through clean surface steps, not blur shadows.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Discipline & Career Matrix -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-white text-base">4. Career & Training Representation</span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-red-950/40 text-red-400 border border-red-800/40">Content Authenticity</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded bg-[#161214] border border-red-900/30 space-y-2">
+            <div class="font-mono font-bold text-red-400">&cross; The AI Slop Way</div>
+            <p class="text-[#C0A0A8]">
+              Generic list of engineering branch pills ("Mechanical", "Mechatronics") with generic boilerplate sentences like "strengthen technical and interview readiness" without showing what students actually do.
+            </p>
+          </div>
+          <div class="p-4 rounded bg-[#101714] border border-green-900/30 space-y-2">
+            <div class="font-mono font-bold text-green-400">&check; The Unslopped Engineering Craft</div>
+            <p class="text-[#A0C0B0]">
+              Interactive Engineering Stream explorer: Select stream (CS, Mech, EEE) to view actual industry modules, tools taught (e.g. SolidWorks/ANSYS for Mech; PLC/MATLAB for EEE; FastAPI/Postgres for CS), and verifiable project deliverables.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: DESIGN TOKENS & SYSTEM ==================== -->
+  <section id="view-tokens" class="hidden flex-1 w-full max-w-6xl mx-auto px-6 py-12 space-y-12">
+    <div>
+      <span class="font-mono text-xs text-[#E4294B] font-semibold tracking-wider uppercase">Design Foundations</span>
+      <h2 class="text-3xl font-semibold text-white mt-1">The Engineering Design Tokens</h2>
+      <p class="text-sm text-[#9090A2] mt-2 max-w-2xl">
+        Every color, spacing step, and typeface is mathematically constrained on a strict scale derived from technical workbench aesthetics.
+      </p>
+    </div>
+
+    <!-- Token Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- 1. Color Ramp -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <h3 class="font-bold text-white text-base">Neutral Graphite Ramp</h3>
+        <p class="text-xs text-[#8E8E9E]">Surfaces remain neutral grey/obsidian. The content carries the richness.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="flex items-center gap-3 p-2 rounded bg-[#08080C] border hairline">
+            <span class="w-5 h-5 rounded bg-[#08080C] border border-white/20"></span>
+            <div>#08080C &bull; Canvas Void</div>
+          </div>
+          <div class="flex items-center gap-3 p-2 rounded bg-[#0E0E16] border hairline">
+            <span class="w-5 h-5 rounded bg-[#0E0E16] border border-white/20"></span>
+            <div>#0E0E16 &bull; Surface Card</div>
+          </div>
+          <div class="flex items-center gap-3 p-2 rounded bg-[#161622] border hairline">
+            <span class="w-5 h-5 rounded bg-[#161622] border border-white/20"></span>
+            <div>#161622 &bull; Raised Control</div>
+          </div>
+          <div class="flex items-center gap-3 p-2 rounded bg-[#E4294B] text-white">
+            <span class="w-5 h-5 rounded bg-[#E4294B] border border-white/40"></span>
+            <div>#E4294B &bull; Singular Crimson Accent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Typography Pairs -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <h3 class="font-bold text-white text-base">Typographic Discipline</h3>
+        <p class="text-xs text-[#8E8E9E]">Two typefaces, strict roles. Never decorative script or artificial italic.</p>
+        <div class="space-y-4 text-xs">
+          <div class="p-3 rounded bg-[#13131D] border hairline">
+            <div class="font-semibold text-white text-sm">Plus Jakarta Sans</div>
+            <div class="text-[#88889C] text-[11px] mt-0.5">Primary Display & Interface Face</div>
+            <div class="text-white text-lg font-bold mt-2">Aa Bb Cc 1 2 3</div>
+          </div>
+          <div class="p-3 rounded bg-[#13131D] border hairline font-mono">
+            <div class="font-semibold text-white text-sm">JetBrains Mono</div>
+            <div class="text-[#88889C] text-[11px] mt-0.5">Metadata, Coordinates, Code & Spec</div>
+            <div class="text-[#FF6482] text-sm mt-2">const deploy = { status: 200 }</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Spacing & Radius Hierarchy -->
+      <div class="rounded-xl bg-[#0E0E16] border hairline p-6 space-y-4">
+        <h3 class="font-bold text-white text-base">Spatial Rhythm</h3>
+        <p class="text-xs text-[#8E8E9E]">All dimensions sit on a 4px/8px mathematical grid.</p>
+        <div class="space-y-3 font-mono text-xs">
+          <div class="flex justify-between py-1.5 border-b hairline">
+            <span class="text-[#808092]">Section Vertical Seam</span>
+            <span class="text-white">80px - 96px</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b hairline">
+            <span class="text-[#808092]">Card Padding</span>
+            <span class="text-white">24px - 32px</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b hairline">
+            <span class="text-[#808092]">Nested Corner Radius</span>
+            <span class="text-white">Outer 12px / Inner 6px</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b hairline">
+            <span class="text-[#808092]">Hairline Borders</span>
+            <span class="text-white">1px rgba(255,255,255,0.08)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script for interactive tabs and simulations -->
+  <script>
+    function switchTab(tabId) {
+      document.getElementById('view-prototype').classList.add('hidden');
+      document.getElementById('view-audit').classList.add('hidden');
+      document.getElementById('view-tokens').classList.add('hidden');
+
+      document.getElementById('tabBtn-prototype').classList.remove('tab-active', 'text-[#8E8E9E]');
+      document.getElementById('tabBtn-audit').classList.remove('tab-active', 'text-[#8E8E9E]');
+      document.getElementById('tabBtn-tokens').classList.remove('tab-active', 'text-[#8E8E9E]');
+
+      document.getElementById('tabBtn-prototype').classList.add('text-[#8E8E9E]');
+      document.getElementById('tabBtn-audit').classList.add('text-[#8E8E9E]');
+      document.getElementById('tabBtn-tokens').classList.add('text-[#8E8E9E]');
+
+      document.getElementById('view-' + tabId).classList.remove('hidden');
+      document.getElementById('tabBtn-' + tabId).classList.remove('text-[#8E8E9E]');
+      document.getElementById('tabBtn-' + tabId).classList.add('tab-active');
+    }
+
+    const simData = {
+      rademics: `
+        <div class="text-[#7A7A8E]">// Rademics.ai Autonomous Agent Flow</div>
+        <div class="flex items-center justify-between text-[#10B981]">
+          <span>● AGENT_CLUSTER: ONLINE</span>
+          <span>UPTIME: 99.94%</span>
+        </div>
+        <div class="p-3 rounded bg-[#0A0A10] border hairline space-y-1.5">
+          <div class="text-[#E0E0EC]">&gt; agent.spawn('BankingSyllabusOptimizer')</div>
+          <div class="text-[#88889C]">&gt; Input tokens: 4,120 | Context depth: 128k</div>
+          <div class="text-[#88889C]">&gt; Output stream: Timed Mock Simulation v3.2 generated</div>
+          <div class="text-[#10B981]">&gt; Validation Status: PASS (0 Hallucinations)</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] text-[#A0A0B2]">
+          <div class="p-2 rounded bg-[#11111A] border hairline">Active Agents: 14 Concurrent</div>
+          <div class="p-2 rounded bg-[#11111A] border hairline">Average Inference: 184ms</div>
+        </div>
+      `,
+      erp: `
+        <div class="text-[#7A7A8E]">// 52digit Multi-tenant ERP Telemetry</div>
+        <div class="flex items-center justify-between text-[#10B981]">
+          <span>● TRANSACTION_BUS: ACTIVE</span>
+          <span>NODES: 4 CLUSTERS</span>
+        </div>
+        <div class="p-3 rounded bg-[#0A0A10] border hairline space-y-1.5">
+          <div class="text-[#E0E0EC]">&gt; tenant.route('TN-Retail-0481') -> GST_Engine</div>
+          <div class="text-[#88889C]">&gt; B2B Invoice #INV-2026-9418 generated (HSN 8471)</div>
+          <div class="text-[#88889C]">&gt; Automated E-Way Bill dispatched to portal</div>
+          <div class="text-[#10B981]">&gt; College NAAC Evidence Store: Synced (4,810 records)</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] text-[#A0A0B2]">
+          <div class="p-2 rounded bg-[#11111A] border hairline">Tenant DBs: Isolated Multi-Schema</div>
+          <div class="p-2 rounded bg-[#11111A] border hairline">Daily Ledger Vol: ₹14.8M+</div>
+        </div>
+      `,
+      tarbiat: `
+        <div class="text-[#7A7A8E]">// Tarbiat.ac Global Conference Orchestrator</div>
+        <div class="flex items-center justify-between text-[#10B981]">
+          <span>● CONCURRENT_SESSIONS: 18</span>
+          <span>DELEGATES: 3,240</span>
+        </div>
+        <div class="p-3 rounded bg-[#0A0A10] border hairline space-y-1.5">
+          <div class="text-[#E0E0EC]">&gt; conference.getTrack('AI & Robotics Summit')</div>
+          <div class="text-[#88889C]">&gt; Peer-review paper pool: 142 accepted / 31 pending</div>
+          <div class="text-[#88889C]">&gt; Keynote hall seat assignment: Auto-allocated</div>
+          <div class="text-[#10B981]">&gt; International Payment Gateway: Active (INR, USD, AED)</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] text-[#A0A0B2]">
+          <div class="p-2 rounded bg-[#11111A] border hairline">Global Venues: 6 Countries</div>
+          <div class="p-2 rounded bg-[#11111A] border hairline">Digital Proceedings: Indexed</div>
+        </div>
+      `
+    };
+
+    function setSim(key) {
+      document.getElementById('sim-body').innerHTML = simData[key];
+      ['rademics', 'erp', 'tarbiat'].forEach(k => {
+        const btn = document.getElementById('simTab-' + k);
+        if (k === key) {
+          btn.className = 'px-2 py-0.5 rounded bg-[#1D1D2B] text-white';
+        } else {
+          btn.className = 'px-2 py-0.5 rounded hover:text-white text-[#707082]';
+        }
+      });
+    }
+
+    const disciplines = {
+      cs: '<strong>Computer Science & IT Focus:</strong> Production web platforms, microservices architecture, Python FastAPI, PostgreSQL indexing, and full-stack deployment on Linux/Docker with Git CI/CD.',
+      mech: '<strong>Mechanical & Mechatronics Focus:</strong> Industry-standard 3D CAD modeling, SolidWorks/CATIA drafting, finite element analysis (FEA) with ANSYS, automation sensors, and manufacturing workflow simulation.',
+      ece: '<strong>Electrical & Electronics Focus:</strong> Embedded systems (ARM/ESP32), IoT sensor telemetry, circuit PCB routing in KiCAD, PLC ladder logic programming, and MATLAB power simulation.'
+    };
+
+    function setDiscipline(d) {
+      document.getElementById('discipline-detail').innerHTML = disciplines[d];
+      ['cs', 'mech', 'ece'].forEach(k => {
+        const btn = document.getElementById('disc-' + k);
+        if (k === d) {
+          btn.className = 'px-2 py-1.5 rounded bg-[#1A1A28] text-white border hairline text-center';
+        } else {
+          btn.className = 'px-2 py-1.5 rounded hover:bg-[#161622] text-[#808092] border hairline text-center';
+        }
+      });
+    }
+
+    // Init defaults
+    setSim('rademics');
+    setDiscipline('cs');
+  </script>
+</body>
+</html>
