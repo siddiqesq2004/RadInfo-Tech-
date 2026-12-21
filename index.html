@@ -3,41 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Radinfo Tech is a technology company providing software development, AI solutions, internship programs, placement training, and digital transformation services for students and businesses.">
-  <meta name="keywords" content="Radinfo Tech, software development, placement training, internship programs, Coimbatore, AI training, engineering education, technology company India">
+  <meta name="description" content="Radinfo Tech is an engineering software company and technical placement academy in Coimbatore, Tamil Nadu. Building production SaaS, ERP, AI agents, and training engineers.">
+  <meta name="keywords" content="Radinfo Tech, Coimbatore software company, placement training Coimbatore, engineering internships, ERP software, autonomous AI agents, mechanical engineering training, CS training">
   <meta name="author" content="Radinfo Tech">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="Radinfo Tech | Software Development, Internship Programs, Placement Training & AI Solutions">
-  <meta property="og:description" content="Radinfo Tech is a technology company providing software development, AI solutions, internship programs, placement training, and digital transformation services for students and businesses.">
+  <meta property="og:title" content="Radinfo Tech | Engineered Software & Technical Career Academy">
+  <meta property="og:description" content="Technology company in Coimbatore constructing scalable software platforms and training engineering graduates across Mechanical, EEE, and Computer Science.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://radinfotec.com/">
-  <meta property="og:image" content="https://radinfotec.com/assets/images/logo.png">
+  <meta property="og:image" content="https://radinfotec.com/assets/images/logo-white.png">
   
-  <title>Radinfo Tech | Software Development, Internship Programs, Placement Training & AI Solutions</title>
-  
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Radinfo Tech",
-    "url": "https://radinfotec.com",
-    "logo": "https://radinfotec.com/assets/images/logo-white.png",
-    "description": "Technology company specializing in software development, AI, internships, and placement training."
-  }
-  </script>
+  <title>Radinfo Tech | Engineered Software &amp; Technical Career Academy</title>
   
   <link rel="canonical" href="https://radinfotec.com/" />
-  <link rel="icon" type="image/png" href="assets/images/logo-white.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png?v=3">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4.0">
+
+  <!-- Guaranteed Inline Critical Sizing (Prevents any CSS caching or overlap) -->
+  <style id="critical-layout">
+    body { margin: 0; background-color: #07070A; color: #EDEDF2; }
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; height: 80px; z-index: 1000; background: rgba(7, 7, 10, 0.95); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; }
+    .nav-logo-img { height: 46px !important; width: auto; object-fit: contain; }
+    .hero-section { padding-top: 140px !important; padding-bottom: 80px; position: relative; z-index: 1; min-height: auto; }
+    .hero-title {
+      font-size: clamp(32px, 4.8vw, 54px) !important;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      max-width: 1060px;
+    }
+    .animated-hero-word {
+      display: inline-block;
+      color: #E4294B;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.28s ease;
+      transform: translateY(0);
+      opacity: 1;
+      filter: blur(0px);
+    }
+    .animated-hero-word.out {
+      opacity: 0;
+      transform: translateY(-8px);
+      filter: blur(4px);
+    }
+    .animated-hero-word.prep {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(4px);
+      transition: none !important;
+    }
+    .animated-hero-word.in {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease !important;
+    }
+    .hero-title-suffix {
+      display: inline;
+      color: #FFFFFF;
+    }
+    @media (max-width: 640px) {
+      .animated-hero-word { display: block; margin-bottom: 2px; }
+      .hero-title-suffix { display: block; }
+    }
+    /* Story Revealing & Stagger Styles */
+    .story-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(4px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+    .story-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+    .service-card.story-reveal.visible:hover,
+    .discipline-card.story-reveal.visible:hover,
+    .portfolio-card.story-reveal.visible:hover {
+      transform: translateY(-4px);
+      border-color: rgba(228, 41, 75, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(228, 41, 75, 0.12);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .stagger-1 { transition-delay: 0.08s; }
+    .stagger-2 { transition-delay: 0.16s; }
+    .stagger-3 { transition-delay: 0.24s; }
+    .stagger-4 { transition-delay: 0.32s; }
+    .stagger-5 { transition-delay: 0.40s; }
+    .stagger-6 { transition-delay: 0.48s; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; position: relative; }
+    .section-label::before { content: ''; display: inline-block; width: 14px; height: 2px; background: #E4294B; transition: width 0.45s ease; }
+    .story-reveal.visible .section-label::before, .visible .section-label::before { width: 26px; }
+    .portfolio-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 32px 0 44px 0;
+      padding: 22px 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+    }
+    .portfolio-metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-left: 2px solid #E4294B;
+      padding-left: 14px;
+    }
+    .portfolio-metric-num {
+      font-family: var(--font-mono, monospace);
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+    .portfolio-metric-label {
+      font-family: var(--font-mono, monospace);
+      font-size: 11px;
+      color: #8C8C9A;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 768px) {
+      .portfolio-metrics-strip {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+  </style>
 </head>
-<body class="loading">
+<body>
+
+  <!-- Subtle Background Grid -->
+  <div class="bg-grid-subtle"></div>
+
+  <!-- Story Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
 
   <!-- Page Loader -->
   <div class="page-loader" id="page-loader">
-    <div class="loader-content">
-      <img src="assets/images/logo-white.png" alt="Radinfo Tech" class="loader-logo">
+    <div style="text-align: center;">
+      <img src="assets/images/logo-tight.png" alt="Radinfo Tech" style="height: 44px; width: auto;">
       <div class="loader-bar">
         <div class="loader-bar-inner"></div>
       </div>
@@ -47,664 +160,728 @@
   <!-- Mobile Overlay -->
   <div class="mobile-overlay" id="mobile-overlay"></div>
 
-  <!-- Back to Top -->
+  <!-- Back to Top Button -->
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
-  <!-- ===== NAVIGATION ===== -->
+  <!-- ==================== NAVIGATION ==================== -->
   <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" id="nav-logo">
-        <img src="assets/images/logo-white.png" alt="Radinfo Tech Logo">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        <img src="assets/images/logo-tight.png" alt="Radinfo Tech" class="nav-logo-img">
+        <span class="nav-brand-title">Radinfo Tech</span>
+        <span class="nav-tag">Coimbatore, India</span>
       </a>
-      
+
       <div class="nav-links" id="nav-links">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/about.html" class="nav-link">About Us</a>
-        <a href="/services.html" class="nav-link">Services</a>
-        <a href="/portfolio.html" class="nav-link">Portfolio</a>
-        <a href="/contact.html" class="nav-cta">Get in Touch</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#academy" class="nav-link">Training Academy</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </div>
-      
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+
+      <div class="nav-actions">
+        <a href="#contact" class="nav-cta-btn">
+          <span>Get in Touch</span>
+          <span>&rarr;</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- ===== HERO SECTION ===== -->
-  <section class="hero section" id="hero">
-    <div class="hero-bg">
-      <div class="bg-gradient-orb orb-1"></div>
-      <div class="bg-gradient-orb orb-2"></div>
-      <div class="bg-gradient-orb orb-3"></div>
-      <div class="bg-grid"></div>
-    </div>
-    
-    <div class="hero-particles" id="hero-particles"></div>
-    
+  <!-- ==================== HERO SECTION ==================== -->
+  <header class="hero-section" id="hero">
     <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          Based in Coimbatore, Tamil Nadu, India
-        </div>
-        
-        <h1 class="hero-title">
-          <span class="line">Empowering Engineers.</span>
-          <span class="line"><span class="gradient-text">Building Careers.</span></span>
-          <span class="line">Delivering Technology.</span>
-        </h1>
-        
-        <p class="hero-description">
-          We bring together software development expertise and industry-focused training to support businesses and engineering graduates across India.
-        </p>
-        
-        <div class="hero-actions">
-          <a href="#services" class="btn btn-primary" id="hero-cta-services">
-            <span>Explore Services</span>
-            <span class="icon">→</span>
-          </a>
-          <a href="#portfolio" class="btn btn-outline" id="hero-cta-portfolio">
-            <span>View Our Work</span>
-          </a>
-        </div>
-        
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="hero-stat-number">
-              <span data-target="500" data-suffix="+">0</span>
-            </div>
-            <div class="hero-stat-label">Students Trained</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-number">
-              <span data-target="7" data-suffix="+">0</span>
-            </div>
-            <div class="hero-stat-label">Live Products</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-number">
-              <span data-target="10" data-suffix="+">0</span>
-            </div>
-            <div class="hero-stat-label">Tech Domains</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-number">
-              <span class="accent" data-target="100" data-suffix="%">0</span>
-            </div>
-            <div class="hero-stat-label">Mentor-Led</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Decorative floating shapes -->
-    <div class="hero-visual">
-      <div class="hero-shape hero-shape-1"></div>
-      <div class="hero-shape hero-shape-2"></div>
-      <div class="hero-shape hero-shape-3"></div>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT SECTION ===== -->
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-image-wrapper reveal-left">
-          <img src="assets/images/about-team.png" alt="Radinfo Tech Team" class="about-image">
-          <div class="about-image-overlay"></div>
-          <div class="about-image-badge">
-            <div class="badge-title">Coimbatore, India</div>
-            <div class="badge-text">Our Headquarters</div>
-          </div>
-        </div>
-        
-        <div class="about-content reveal-right">
-          <span class="section-label">About Us</span>
-          <h2 class="section-title">
-            Technology & Engineering <span class="highlight">Education Company</span>
-          </h2>
-          <p class="section-subtitle">
-            Radinfo Tech is a technology and engineering education company based in Coimbatore, India. We bring together software development expertise and industry-focused training to support both businesses and engineering graduates.
-          </p>
-          
-          <div class="about-features">
-            <div class="about-feature">
-              <div class="about-feature-icon">💻</div>
-              <div class="about-feature-text">
-                <h4>Software Development</h4>
-                <p>Building custom, reliable, and scalable digital solutions tailored to client requirements.</p>
-              </div>
-            </div>
-            <div class="about-feature">
-              <div class="about-feature-icon">🎓</div>
-              <div class="about-feature-text">
-                <h4>Industry Training</h4>
-                <p>Hands-on internship programs and placement training delivered by experienced industry mentors.</p>
-              </div>
-            </div>
-            <div class="about-feature">
-              <div class="about-feature-icon">🤖</div>
-              <div class="about-feature-text">
-                <h4>AI & Emerging Tech</h4>
-                <p>Dedicated focus on Artificial Intelligence and emerging technologies across all our programs.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVICES SECTION ===== -->
-  <section class="services section" id="services">
-    <div class="bg-grid"></div>
-    <div class="container">
-      <div class="services-header">
-        <span class="section-label reveal">What We Do</span>
-        <h2 class="section-title reveal delay-1">
-          Comprehensive <span class="highlight">Solutions</span> for<br>Growth & Innovation
-        </h2>
-        <p class="section-subtitle mx-auto reveal delay-2">
-          From building robust software to preparing the next generation of engineers, our services are designed to deliver real-world impact.
-        </p>
-      </div>
       
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>Engineering Software &amp; Career Academy &bull; Coimbatore</span>
+      </div>
+
+      <h1 class="hero-title">
+        Engineered Software Platforms.<br>
+        <span class="animated-hero-word" id="animatedHeroWord">Built for Scale,</span>
+        <span class="hero-title-suffix">Taught with Rigor.</span>
+      </h1>
+
+      <p class="hero-description">
+        We engineer scalable software platforms for enterprise markets and train the next generation of engineers across Mechanical, Electrical, and Computer Science disciplines for production careers.
+      </p>
+
+      <div class="hero-button-group">
+        <a href="#portfolio" class="btn btn-primary">Explore Our Work &darr;</a>
+        <a href="#academy" class="btn btn-secondary">Training Academy &rarr;</a>
+      </div>
+
+      <!-- Trust & Spec Metrics Strip -->
+      <div class="hero-metrics-strip story-reveal">
+        <div class="hero-metric-item">
+          <div class="hero-metric-num" data-target="9" data-suffix="+">0+</div>
+          <div class="hero-metric-label">Platforms in Production</div>
+        </div>
+        <div class="hero-metric-item">
+          <div class="hero-metric-num" data-target="7">0</div>
+          <div class="hero-metric-label">Engineering Streams</div>
+        </div>
+        <div class="hero-metric-item">
+          <div class="hero-metric-num" data-target="100" data-suffix="%">0%</div>
+          <div class="hero-metric-label">Mentor-Supervised Projects</div>
+        </div>
+        <div class="hero-metric-item">
+          <div class="hero-metric-num" data-target="99.8" data-decimals="1" data-suffix="%">0.0%</div>
+          <div class="hero-metric-label">Cloud Deployment SLA</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== WHAT WE DO / SERVICES ==================== -->
+  <section class="section" id="services">
+    <div class="container">
+      
+      <div class="story-reveal">
+        <span class="section-label">[SEC 001 // SYSTEM ARCHITECTURE]</span>
+        <h2 class="section-title">Comprehensive Technology Solutions</h2>
+        <p class="section-subtitle">
+          From multi-tenant software platforms to autonomous AI orchestration, we build reliable, enterprise-grade digital systems.
+        </p>
+      </div>
+
       <div class="services-grid">
-        <!-- Service 1: Placement Training -->
-        <div class="service-card reveal delay-1" id="service-placement">
-          <div class="service-icon">🎯</div>
-          <h3>Placement Training</h3>
-          <p>
-            Dedicated placement training programs for Mechanical, Mechatronics, Electrical, Computer Science, IT, Aeronautical and Electronics Engineering graduates, delivered through experienced mentors to strengthen technical and interview readiness.
-          </p>
+        <!-- Service 1 -->
+        <div class="service-card story-reveal stagger-1">
+          <div>
+            <div class="service-header">01 // PLATFORMS</div>
+            <h3 class="service-title">Enterprise Software &amp; ERP Systems</h3>
+            <p class="service-desc">
+              Custom business architectures featuring isolated multi-tenant schemas, counter GST billing engines, financial audits, and NAAC college accreditation stores.
+            </p>
+          </div>
           <div class="service-tags">
-            <span class="service-tag">Mechanical</span>
-            <span class="service-tag">Mechatronics</span>
-            <span class="service-tag">Electrical</span>
-            <span class="service-tag">CS & IT</span>
-            <span class="service-tag">Aeronautical</span>
-            <span class="service-tag">Electronics</span>
+            <span class="service-tag">Multi-Tenant</span>
+            <span class="service-tag">FastAPI</span>
+            <span class="service-tag">PostgreSQL</span>
+            <span class="service-tag">Next.js</span>
           </div>
         </div>
-        
-        <!-- Service 2: Internship Programs -->
-        <div class="service-card reveal delay-2" id="service-internship">
-          <div class="service-icon">🚀</div>
-          <h3>Internship Programs</h3>
-          <p>
-            Structured internships across multiple technology courses, including dedicated tracks in Artificial Intelligence, conducted in both online and offline formats to suit learner needs. Gain practical, job-ready skills with continuous mentor support.
-          </p>
+
+        <!-- Service 2 -->
+        <div class="service-card story-reveal stagger-2">
+          <div>
+            <div class="service-header">02 // ARTIFICIAL INTELLIGENCE</div>
+            <h3 class="service-title">Autonomous AI Agent Workflows</h3>
+            <p class="service-desc">
+              Multi-agent systems engineered with LangGraph for exam syllabus mapping, automated student evaluation rubrics, and timed simulation benchmarks.
+            </p>
+          </div>
           <div class="service-tags">
-            <span class="service-tag">AI / ML</span>
-            <span class="service-tag">Full Stack</span>
-            <span class="service-tag">Data Science</span>
-            <span class="service-tag">Online</span>
-            <span class="service-tag">Offline</span>
-            <span class="service-tag">Certified</span>
+            <span class="service-tag">LangGraph</span>
+            <span class="service-tag">Vector Search</span>
+            <span class="service-tag">AI Agents</span>
+            <span class="service-tag">Python</span>
           </div>
         </div>
-        
-        <!-- Service 3: Software Development -->
-        <div class="service-card reveal delay-3" id="service-software">
-          <div class="service-icon">⚙️</div>
-          <h3>Software Development</h3>
-          <p>
-            End-to-end software development services, building custom, reliable, and scalable digital solutions tailored to client requirements. From web applications to complex platforms, we deliver technology that works.
-          </p>
+
+        <!-- Service 3 -->
+        <div class="service-card story-reveal stagger-3">
+          <div>
+            <div class="service-header">03 // DEVOPS &amp; CLOUD</div>
+            <h3 class="service-title">Full-Stack Cloud &amp; API Infrastructure</h3>
+            <p class="service-desc">
+              Containerized deployment meshes with Docker, authenticated SSL socket mail delivery, high-availability monitoring, and zero-downtime CI/CD workflows.
+            </p>
+          </div>
           <div class="service-tags">
-            <span class="service-tag">Web Apps</span>
-            <span class="service-tag">E-Commerce</span>
-            <span class="service-tag">Platforms</span>
-            <span class="service-tag">APIs</span>
-            <span class="service-tag">Custom Solutions</span>
+            <span class="service-tag">Docker</span>
+            <span class="service-tag">Linux</span>
+            <span class="service-tag">Hostinger SSL</span>
+            <span class="service-tag">CI/CD</span>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- ===== WHY CHOOSE US SECTION ===== -->
-  <section class="why-us section" id="why-us">
+  <!-- ==================== TRAINING ACADEMY ==================== -->
+  <section class="section" id="academy">
     <div class="container">
-      <div class="text-center">
-        <span class="section-label reveal">Why Choose Us</span>
-        <h2 class="section-title reveal delay-1">
-          What Makes <span class="highlight">Radinfo Tech</span> Different
-        </h2>
-        <p class="section-subtitle mx-auto reveal delay-2">
-          We combine deep industry expertise with a genuine commitment to every learner's growth and every client's success.
+      
+      <div class="story-reveal">
+        <span class="section-label">[SEC 002 // CAREER INCUBATION]</span>
+        <h2 class="section-title">Core Engineering Career Academy</h2>
+        <p class="section-subtitle">
+          Hands-on, mentor-led placement training and internship programs designed for engineering students and graduates to build verifiable production portfolios.
         </p>
       </div>
-      
-      <div class="why-us-grid">
-        <div class="why-card reveal delay-1" id="why-mentors">
-          <div class="why-card-number">01</div>
-          <div>
-            <h4>Industry-Experienced Mentors</h4>
-            <p>Training designed and delivered by experienced industry professionals who bring real-world insights to every session.</p>
+
+      <div class="academy-grid">
+        <!-- Track 1 -->
+        <div class="discipline-card story-reveal stagger-1">
+          <div class="discipline-badge">
+            <span class="track-id">STREAM 01</span>
+            <span class="track-status">PLACEMENT READY</span>
+          </div>
+          <h3 class="discipline-title">Mechanical &amp; Mechatronics Engineering</h3>
+          <p class="discipline-desc">
+            Production 3D drafting, kinematic mechanisms, and finite element analysis (FEA). Practical design and automation training mirroring real industrial challenges.
+          </p>
+          <div class="discipline-tools">
+            Tools: SolidWorks &bull; CATIA &bull; ANSYS FEA &bull; Automation Sensors
           </div>
         </div>
-        
-        <div class="why-card reveal delay-2" id="why-flexible">
-          <div class="why-card-number">02</div>
-          <div>
-            <h4>Flexible Delivery Modes</h4>
-            <p>Both online and offline options for internships and training programs, making quality education accessible to everyone.</p>
+
+        <!-- Track 2 -->
+        <div class="discipline-card story-reveal stagger-2">
+          <div class="discipline-badge">
+            <span class="track-id">STREAM 02</span>
+            <span class="track-status">PLACEMENT READY</span>
+          </div>
+          <h3 class="discipline-title">Electrical &amp; Electronics Engineering (EEE / ECE)</h3>
+          <p class="discipline-desc">
+            Microcontroller architecture, IoT sensor telemetry, circuit PCB routing, and industrial PLC ladder logic programming with power simulation.
+          </p>
+          <div class="discipline-tools">
+            Tools: ARM / ESP32 &bull; KiCAD PCB Routing &bull; PLC Ladder Logic &bull; MATLAB
           </div>
         </div>
-        
-        <div class="why-card reveal delay-3" id="why-engineering">
-          <div class="why-card-number">03</div>
-          <div>
-            <h4>Multi-Discipline Engineering Focus</h4>
-            <p>Focused support for core engineering disciplines including Mechanical, Mechatronics, Electrical & Electronics, and more.</p>
+
+        <!-- Track 3 -->
+        <div class="discipline-card story-reveal stagger-3">
+          <div class="discipline-badge">
+            <span class="track-id">STREAM 03</span>
+            <span class="track-status">PLACEMENT READY</span>
+          </div>
+          <h3 class="discipline-title">Computer Science &amp; Information Technology</h3>
+          <p class="discipline-desc">
+            Full-stack web platform development, database query optimization, RESTful API architecture, and containerized deployment with modern industry standards.
+          </p>
+          <div class="discipline-tools">
+            Tools: Python FastAPI &bull; PostgreSQL Indexing &bull; React / Next.js &bull; Docker
           </div>
         </div>
-        
-        <div class="why-card reveal delay-4" id="why-practical">
-          <div class="why-card-number">04</div>
-          <div>
-            <h4>Hands-On, Job-Ready Skills</h4>
-            <p>Strong emphasis on practical, hands-on skill development that directly prepares learners for industry requirements.</p>
+
+        <!-- Track 4 -->
+        <div class="discipline-card story-reveal stagger-4">
+          <div class="discipline-badge">
+            <span class="track-id">STREAM 04</span>
+            <span class="track-status">PLACEMENT READY</span>
           </div>
-        </div>
-        
-        <div class="why-card reveal delay-5" id="why-ai">
-          <div class="why-card-number">05</div>
-          <div>
-            <h4>Emerging Technologies & AI</h4>
-            <p>Dedicated focus on emerging technologies, including Artificial Intelligence, keeping our programs future-ready.</p>
-          </div>
-        </div>
-        
-        <div class="why-card reveal delay-1" id="why-curriculum">
-          <div class="why-card-number">06</div>
-          <div>
-            <h4>Industry-Aligned Curriculum</h4>
-            <p>Curriculum aligned with current industry expectations and hiring requirements, ensuring maximum relevance.</p>
+          <h3 class="discipline-title">Aeronautical &amp; Allied Engineering</h3>
+          <p class="discipline-desc">
+            Computational fluid dynamics fundamentals, structural aerodynamic stress analysis, propulsion mechanics, and industry-standard technical documentation.
+          </p>
+          <div class="discipline-tools">
+            Tools: CFD Flow Simulation &bull; Structural Analysis &bull; Technical Documentation
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- ===== PORTFOLIO SECTION ===== -->
-  <section class="portfolio section" id="portfolio">
-    <div class="bg-grid"></div>
+  <!-- ==================== PORTFOLIO SECTION ==================== -->
+  <section class="section" id="portfolio">
     <div class="container">
-      <div class="portfolio-header">
-        <span class="section-label reveal">Our Portfolio</span>
-        <h2 class="section-title reveal delay-1">
-          Software We've <span class="highlight">Built & Maintained</span>
-        </h2>
-        <p class="section-subtitle mx-auto reveal delay-2">
-          A showcase of live products and platforms we've developed and continue to maintain for clients and our own ecosystem.
-        </p>
-      </div>
       
+      <div class="story-reveal">
+        <span class="section-label">[SEC 003 // VERIFIED PRODUCTION ARCHIVE]</span>
+        <h2 class="section-title">Software We've Built &amp; Maintained</h2>
+        <p class="section-subtitle">
+          A showcase of live production platforms engineered, deployed, and supported for enterprise clients and our proprietary technological ecosystem.
+        </p>
+
+        <!-- Portfolio Story Stats Strip -->
+        <div class="portfolio-metrics-strip story-reveal stagger-1">
+          <div class="portfolio-metric-box">
+            <span class="portfolio-metric-num" data-target="9" data-suffix=" Platforms">0</span>
+            <span class="portfolio-metric-label">Live In Production</span>
+          </div>
+          <div class="portfolio-metric-box">
+            <span class="portfolio-metric-num" data-target="700" data-suffix="+ Categories">0</span>
+            <span class="portfolio-metric-label">Marketplace Sectors</span>
+          </div>
+          <div class="portfolio-metric-box">
+            <span class="portfolio-metric-num" data-target="99.8" data-decimals="1" data-suffix="% Uptime">0.0</span>
+            <span class="portfolio-metric-label">Deployment SLA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Production Platform Cards -->
       <div class="portfolio-grid">
-        <!-- 1. Internship Portal -->
-        <div class="portfolio-card reveal delay-1" id="portfolio-internship">
-          <div class="portfolio-preview">
-            <img src="assets/images/portfolio-internship.png?v=2" alt="Rademics Internship Portal" loading="lazy">
-            <div class="portfolio-overlay">
-              <a href="https://internship.rademics.com/" target="_blank" rel="noopener noreferrer" class="portfolio-visit">Visit Site →</a>
+        <!-- 1. 52digit -->
+        <div class="portfolio-card story-reveal stagger-1">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-52digit.jpg?v=3" alt="52digit ERP Marketplace" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">ERP SaaS Marketplace</span>
+              <h3 class="portfolio-card-title">52digit</h3>
+              <p class="portfolio-card-desc">
+                Comprehensive marketplace for ERP software built for Indian enterprises, covering retail counters, school administration, colleges (NAAC compliance), and food courts.
+              </p>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-category">Education Platform</div>
-            <h3>Rademics Internship Portal</h3>
-            <p>Online & offline internship management platform with program enrollment, progress tracking, and certification.</p>
-          </div>
-          <div class="portfolio-tech">
-            <span>AI / ML</span>
-            <span>Data Science</span>
-            <span>Full Stack</span>
+          <div class="portfolio-footer">
+            <a href="https://52digit.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit 52digit.com &rarr;
+            </a>
           </div>
         </div>
-        
-        <!-- 2. Rademics -->
-        <div class="portfolio-card reveal delay-2" id="portfolio-rademics">
-          <div class="portfolio-preview">
-            <img src="assets/images/portfolio-rademics.png?v=2" alt="Rademics Publishing Platform" loading="lazy">
-            <div class="portfolio-overlay">
-              <a href="https://rademics.com/" target="_blank" rel="noopener noreferrer" class="portfolio-visit">Visit Site →</a>
+
+        <!-- 2. Rademics.ai -->
+        <div class="portfolio-card story-reveal stagger-2">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-rademics-ai.png?v=3" alt="Rademics.ai Autonomous Agents" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Autonomous AI Agents</span>
+              <h3 class="portfolio-card-title">Rademics.ai</h3>
+              <p class="portfolio-card-desc">
+                Marketplace for multi-purpose autonomous software agents. Specializes in banking exam mastery, university syllabus mapping, and journal-grade publication drafts.
+              </p>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-category">Academic Publishing</div>
-            <h3>Rademics</h3>
-            <p>Comprehensive platform for book publishing, academic conferences, journals, and scholarly research support.</p>
-          </div>
-          <div class="portfolio-tech">
-            <span>Publishing</span>
-            <span>Conferences</span>
-            <span>Journals</span>
+          <div class="portfolio-footer">
+            <a href="https://rademics.ai/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Rademics.ai &rarr;
+            </a>
           </div>
         </div>
-        
-        <!-- 3. Online Courses -->
-        <div class="portfolio-card reveal delay-3" id="portfolio-courses">
-          <div class="portfolio-preview">
-            <img src="assets/images/portfolio-courses.png?v=2" alt="Rademics Online Courses" loading="lazy">
-            <div class="portfolio-overlay">
-              <a href="https://onlinecourses.rademics.com/index" target="_blank" rel="noopener noreferrer" class="portfolio-visit">Visit Site →</a>
+
+        <!-- 4. Internship Portal -->
+        <div class="portfolio-card story-reveal stagger-1">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-internship.png?v=3" alt="Rademics Internship Portal" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Education Platform</span>
+              <h3 class="portfolio-card-title">Internship Portal</h3>
+              <p class="portfolio-card-desc">
+                Centralized engineering internship management platform with live project enrollment, mentor supervision, progress tracking, and verifiable certification.
+              </p>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-category">Learning Management</div>
-            <h3>Online Courses Platform</h3>
-            <p>LMS for PhD, MBA, Master's programs, and certification courses with live sessions and progress tracking.</p>
-          </div>
-          <div class="portfolio-tech">
-            <span>LMS</span>
-            <span>PhD Programs</span>
-            <span>Assessments</span>
+          <div class="portfolio-footer">
+            <a href="https://internship.rademics.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Internship Portal &rarr;
+            </a>
           </div>
         </div>
-        
-        <!-- 4. Publication Mart -->
-        <div class="portfolio-card reveal delay-1" id="portfolio-pubmart">
-          <div class="portfolio-preview">
-            <img src="assets/images/portfolio-publicationmart.png?v=2" alt="Publication Mart" loading="lazy">
-            <div class="portfolio-overlay">
-              <a href="https://publicationmart.com/" target="_blank" rel="noopener noreferrer" class="portfolio-visit">Visit Site →</a>
+
+        <!-- 5. Rademics -->
+        <div class="portfolio-card story-reveal stagger-2">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-rademics.png?v=3" alt="Rademics Publishing Platform" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Academic Publishing</span>
+              <h3 class="portfolio-card-title">Rademics</h3>
+              <p class="portfolio-card-desc">
+                Comprehensive platform for academic book publishing, international peer-reviewed journals, conference proceedings, and scholarly research support.
+              </p>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-category">Publishing Services</div>
-            <h3>Publication Mart</h3>
-            <p>Complete platform for book publication services, author tools, and essential resources for aspiring writers.</p>
-          </div>
-          <div class="portfolio-tech">
-            <span>Book Publishing</span>
-            <span>Author Tools</span>
-            <span>Workflow</span>
+          <div class="portfolio-footer">
+            <a href="https://rademics.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Rademics.com &rarr;
+            </a>
           </div>
         </div>
-        
-        <!-- 5. Laryoh -->
-        <div class="portfolio-card reveal delay-2" id="portfolio-laryoh">
-          <div class="portfolio-preview">
-            <img src="assets/images/portfolio-laryoh.png?v=2" alt="Laryoh E-Commerce" loading="lazy">
-            <div class="portfolio-overlay">
-              <a href="https://laryoh.com/index" target="_blank" rel="noopener noreferrer" class="portfolio-visit">Visit Site →</a>
+
+        <!-- 6. Online Courses -->
+        <div class="portfolio-card story-reveal stagger-3">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-courses.png?v=3" alt="Rademics Online Courses LMS" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Learning Management</span>
+              <h3 class="portfolio-card-title">Online Courses Platform</h3>
+              <p class="portfolio-card-desc">
+                Advanced technical LMS tailored for PhD, MBA, and engineering certification programs, featuring structured video curricula, live mentor sessions, and assessments.
+              </p>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-category">E-Commerce</div>
-            <h3>Laryoh</h3>
-            <p>Full-featured clothing e-commerce platform with product catalog, shopping cart, and secure checkout functionality.</p>
-          </div>
-          <div class="portfolio-tech">
-            <span>Shopping Cart</span>
-            <span>Payments</span>
-            <span>Catalog</span>
+          <div class="portfolio-footer">
+            <a href="https://onlinecourses.rademics.com/index" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Online Courses &rarr;
+            </a>
           </div>
         </div>
-        
-        <!-- 6. InkMyBook -->
-        <div class="portfolio-card reveal delay-3" id="portfolio-inkmybook">
-          <div class="portfolio-preview">
-            <img src="assets/images/portfolio-inkmybook.png?v=2" alt="InkMyBook Freelancing Platform" loading="lazy">
-            <div class="portfolio-overlay">
-              <a href="https://www.inkmybook.com/" target="_blank" rel="noopener noreferrer" class="portfolio-visit">Visit Site →</a>
+
+        <!-- 7. Publication Mart -->
+        <div class="portfolio-card story-reveal stagger-1">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-publicationmart.png?v=4" alt="Publication Mart" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Publishing Services</span>
+              <h3 class="portfolio-card-title">Publication Mart</h3>
+              <p class="portfolio-card-desc">
+                Specialized marketplace and author toolset for book publication workflows, manuscript formatting, ISBN coordination, and academic thesis distribution.
+              </p>
             </div>
           </div>
-          <div class="portfolio-info">
-            <div class="portfolio-category">Freelance Marketplace</div>
-            <h3>InkMyBook</h3>
-            <p>Freelancing marketplace connecting clients with talented professionals across 700+ service categories.</p>
+          <div class="portfolio-footer">
+            <a href="https://publicationmart.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Publication Mart &rarr;
+            </a>
           </div>
-          <div class="portfolio-tech">
-            <span>Marketplace</span>
-            <span>Bidding</span>
-            <span>Payments</span>
+        </div>
+
+        <!-- 8. Laryoh -->
+        <div class="portfolio-card story-reveal stagger-2">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-laryoh.png?v=3" alt="Laryoh E-Commerce" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">E-Commerce System</span>
+              <h3 class="portfolio-card-title">Laryoh</h3>
+              <p class="portfolio-card-desc">
+                Full-scale modern apparel e-commerce system featuring high-throughput catalog management, dynamic shopping cart, order tracking, and secure payment processing.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://laryoh.com/index" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit Laryoh.com &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 9. InkMyBook -->
+        <div class="portfolio-card story-reveal stagger-3">
+          <div>
+            <div class="portfolio-thumb-wrap">
+              <img src="assets/images/portfolio-inkmybook.png?v=3" alt="InkMyBook Freelancing Platform" loading="lazy">
+            </div>
+            <div class="portfolio-content">
+              <span class="portfolio-category">Freelance Marketplace</span>
+              <h3 class="portfolio-card-title">InkMyBook</h3>
+              <p class="portfolio-card-desc">
+                Freelancing and gig marketplace connecting verified business clients with talented creative and technical professionals across 700+ service categories.
+              </p>
+            </div>
+          </div>
+          <div class="portfolio-footer">
+            <a href="https://www.inkmybook.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              Visit InkMyBook.com &rarr;
+            </a>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- ===== APPROACH SECTION ===== -->
-  <section class="approach section" id="approach">
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section class="section" id="contact" style="border-bottom: none;">
     <div class="container">
-      <div class="text-center">
-        <span class="section-label reveal">Our Approach</span>
-        <h2 class="section-title reveal delay-1">
-          How We <span class="highlight">Deliver Results</span>
-        </h2>
-        <p class="section-subtitle mx-auto reveal delay-2">
-          Our methodology is built on practical learning, continuous support, and industry-aligned excellence.
+      
+      <div class="story-reveal">
+        <span class="section-label">[SEC 004 // SECURE INQUIRY &amp; ADMISSIONS]</span>
+        <h2 class="section-title">Let's Start a Conversation</h2>
+        <p class="section-subtitle">
+          We would be glad to discuss enterprise software development, ERP systems, or student placement and internship programs.
         </p>
       </div>
-      
-      <div class="approach-timeline">
-        <div class="approach-item reveal">
-          <div class="approach-item-content">
-            <h4>🔬 Project-Based Learning</h4>
-            <p>Practical, project-based learning rather than purely theoretical instruction. Every program includes hands-on projects that mirror real industry challenges.</p>
-          </div>
-          <div class="approach-dot"></div>
-          <div class="approach-spacer"></div>
-        </div>
-        
-        <div class="approach-item reveal delay-1">
-          <div class="approach-spacer"></div>
-          <div class="approach-dot"></div>
-          <div class="approach-item-content">
-            <h4>🤝 Continuous Mentor Support</h4>
-            <p>Continuous mentor support throughout every internship and training program, ensuring no learner is left behind regardless of their starting level.</p>
-          </div>
-        </div>
-        
-        <div class="approach-item reveal delay-2">
-          <div class="approach-item-content">
-            <h4>📋 Industry-Aligned Curriculum</h4>
-            <p>Curriculum aligned with current industry expectations and hiring requirements, regularly updated to reflect the latest technology trends and employer needs.</p>
-          </div>
-          <div class="approach-dot"></div>
-          <div class="approach-spacer"></div>
-        </div>
-        
-        <div class="approach-item reveal delay-3">
-          <div class="approach-spacer"></div>
-          <div class="approach-dot"></div>
-          <div class="approach-item-content">
-            <h4>👤 Personalized Attention</h4>
-            <p>Personal attention to each learner's progress, regardless of online or offline mode. We track individual growth and adapt our guidance accordingly.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== WHO WE SERVE SECTION ===== -->
-  <section class="audience section" id="audience">
-    <div class="bg-grid"></div>
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label reveal">Who We Serve</span>
-        <h2 class="section-title reveal delay-1">
-          Built For <span class="highlight">Students & Businesses</span>
-        </h2>
-        <p class="section-subtitle mx-auto reveal delay-2">
-          Our services are designed for two core audiences who drive India's technology ecosystem forward.
-        </p>
-      </div>
-      
-      <div class="audience-cards">
-        <div class="audience-card reveal delay-1" id="audience-students">
-          <div class="audience-card-icon">🎓</div>
-          <h3>Engineering Students & Graduates</h3>
-          <p>
-            Engineering students and graduates seeking internships, technical upskilling, and placement readiness. Whether you're studying Mechanical, Mechatronics, Electrical, Computer Science, IT, Aeronautical, or Electronics Engineering — we have programs tailored for your career growth.
-          </p>
-        </div>
-        
-        <div class="audience-card reveal delay-2" id="audience-businesses">
-          <div class="audience-card-icon">🏢</div>
-          <h3>Businesses & Organizations</h3>
-          <p>
-            Businesses looking for dependable software development partners. From startups needing their first web application to established organizations requiring complex platform development, we deliver reliable, scalable solutions that drive business outcomes.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT SECTION ===== -->
-  <section class="contact section" id="contact">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label reveal">Get in Touch</span>
-        <h2 class="section-title reveal delay-1">
-          Let's <span class="highlight">Start a Conversation</span>
-        </h2>
-        <p class="section-subtitle mx-auto reveal delay-2">
-          We would be glad to discuss internships, training programs, or software development requirements. Reach out to us.
-        </p>
-      </div>
-      
       <div class="contact-grid">
-        <div class="contact-info reveal-left">
-          <h3>Ready to Work Together?</h3>
-          <p>
-            Whether you're an engineering student looking for an internship, a graduate preparing for placements, or a business seeking a reliable technology partner — we're here to help. Let's discuss how Radinfo Tech can support your goals.
-          </p>
-          
-          <div class="contact-details">
-            <div class="contact-detail">
-              <div class="contact-detail-icon">📍</div>
-              <div class="contact-detail-text">
-                <h4>Location</h4>
-                <p>Coimbatore, Tamil Nadu, India</p>
+        <!-- Contact Information Card -->
+        <div class="contact-info-card story-reveal stagger-1">
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div>
+              <h3 style="font-size:20px; font-weight:700; color:var(--text-white); margin-bottom:8px;">Ready to work together?</h3>
+              <p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">
+                Whether you're a business seeking a dependable software development partner or an engineering student looking for internship training, we're here to help.
+              </p>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-label">Office Location</span>
+              <div class="contact-item-value">Coimbatore, Tamil Nadu, India</div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-label">Electronic Mail</span>
+              <div class="contact-item-value">
+                <a href="mailto:info@radinfotec.com">info@radinfotec.com</a>
               </div>
             </div>
-            
-            <div class="contact-detail">
-              <div class="contact-detail-icon">📧</div>
-              <div class="contact-detail-text">
-                <h4>Email</h4>
-                <p><a href="mailto:info@radinfotec.com">info@radinfotec.com</a></p>
-              </div>
-            </div>
-            
-            <div class="contact-detail">
-              <div class="contact-detail-icon">📞</div>
-              <div class="contact-detail-text">
-                <h4>Contact</h4>
-                <p>Divya Ranjith<br><a href="tel:+917604957084">+91 76049 57084</a></p>
+
+            <div class="contact-item">
+              <span class="contact-item-label">Telephone Contact</span>
+              <div class="contact-item-value">
+                <a href="tel:+917604957084">+91 76049 57084</a> (Divya Ranjith)
               </div>
             </div>
           </div>
+
+          <div style="border-top:1px solid var(--border-subtle); padding-top:18px; font-size:12px; color:var(--text-muted);">
+            Administrator? <a href="/admin" style="color:var(--text-white); font-weight:600; text-decoration:none;">Open CRM Console &rarr;</a>
+          </div>
         </div>
-        
-        <div class="contact-form-wrapper reveal-right">
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card story-reveal stagger-2">
           <form class="contact-form" id="contact-form">
+            <div class="form-feedback" id="form-feedback"></div>
+
             <div class="form-row">
               <div class="form-group">
-                <label for="contact-name">Full Name</label>
-                <input type="text" id="contact-name" name="name" placeholder="Your name" required>
+                <label for="contact-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="contact-name" name="name" placeholder="Your name" required autocomplete="name">
               </div>
               <div class="form-group">
-                <label for="contact-email">Email Address</label>
-                <input type="email" id="contact-email" name="email" placeholder="your@gmail.com" required>
+                <label for="contact-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="contact-email" name="email" placeholder="your@gmail.com" required autocomplete="email">
               </div>
             </div>
-            
+
             <div class="form-group">
-              <label for="contact-interest">I'm Interested In</label>
+              <label for="contact-phone">Phone Number <span class="req">*</span></label>
+              <div class="phone-input-group">
+                <select id="contact-country-code" name="country_code" class="country-code-select" required>
+                  <option value="+91" selected>🇮🇳 +91 (India)</option>
+                  <option value="+1">🇺🇸 +1 (USA / CA)</option>
+                  <option value="+44">🇬🇧 +44 (UK)</option>
+                  <option value="+971">🇦🇪 +971 (UAE)</option>
+                  <option value="+65">🇸🇬 +65 (Singapore)</option>
+                  <option value="+61">🇦🇺 +61 (Australia)</option>
+                  <option value="+49">🇩🇪 +49 (Germany)</option>
+                  <option value="+33">🇫🇷 +33 (France)</option>
+                  <option value="+966">🇸🇦 +966 (Saudi Arabia)</option>
+                  <option value="+974">🇶🇦 +974 (Qatar)</option>
+                  <option value="+968">🇴🇲 +968 (Oman)</option>
+                  <option value="+965">🇰🇼 +965 (Kuwait)</option>
+                  <option value="+60">🇲🇾 +60 (Malaysia)</option>
+                  <option value="+81">🇯🇵 +81 (Japan)</option>
+                  <option value="+41">🇨🇭 +41 (Switzerland)</option>
+                  <option value="+353">🇮🇪 +353 (Ireland)</option>
+                  <option value="+94">🇱🇰 +94 (Sri Lanka)</option>
+                  <option value="+880">🇧🇩 +880 (Bangladesh)</option>
+                  <option value="+977">🇳🇵 +977 (Nepal)</option>
+                  <option value="+27">🇿🇦 +27 (South Africa)</option>
+                </select>
+                <input type="tel" id="contact-phone" name="phone" placeholder="98765 43210" pattern="[0-9\s\-]{6,15}" required autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-interest">I'm Interested In <span class="req">*</span></label>
               <select id="contact-interest" name="interest" required>
                 <option value="" disabled selected>Select a service</option>
-                <option value="internship">Internship Programs</option>
-                <option value="placement">Placement Training</option>
-                <option value="software">Software Development</option>
-                <option value="ai-training">AI / ML Training</option>
-                <option value="other">Other</option>
+                <option value="software">Custom Software &amp; Platform Development</option>
+                <option value="erp">Enterprise ERP Systems (52digit)</option>
+                <option value="ai-training">Autonomous AI Agents (Rademics.ai)</option>
+                <option value="placement">Placement Training (Engineering Streams)</option>
+                <option value="internship">Project-Based Engineering Internship</option>
+                <option value="other">Other Inquiries</option>
               </select>
             </div>
-            
+
             <div class="form-group">
-              <label for="contact-message">Your Message</label>
-              <textarea id="contact-message" name="message" placeholder="Tell us about your requirements..." required></textarea>
+              <label for="contact-message">Your Message <span class="req">*</span></label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your requirements or training goals..." required></textarea>
             </div>
-            
-            <button type="submit" class="btn btn-primary btn-submit" id="contact-submit">
+
+            <button type="submit" class="btn btn-primary btn-submit" id="contact-submit" style="width: 100%;">
               <span>Send Message</span>
-              <span class="icon">→</span>
+              <span style="margin-left: 6px;">&rarr;</span>
             </button>
           </form>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="footer" id="footer">
     <div class="container">
+      
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/" class="nav-logo">
-            <img src="assets/images/logo-white.png" alt="Radinfo Tech Logo">
-          </a>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <img src="assets/images/logo-white.png" alt="Radinfo Tech" style="height:26px;">
+            <span style="font-weight:700; color:var(--text-white); font-size:16px;">Radinfo Tech</span>
+          </div>
           <p>
-            Empowering engineers, building careers, and delivering technology solutions from Coimbatore, India. Your partner in software development and engineering education.
+            Delivering technology solutions and empowering the next generation of engineers from Coimbatore, Tamil Nadu, India.
           </p>
-          <div class="footer-socials">
-            <a href="#" class="footer-social" aria-label="LinkedIn">in</a>
-            <a href="#" class="footer-social" aria-label="Twitter">𝕏</a>
-            <a href="#" class="footer-social" aria-label="Instagram">📷</a>
-            <a href="#" class="footer-social" aria-label="YouTube">▶</a>
-          </div>
         </div>
-        
-        <div class="footer-column">
-          <h4>Services</h4>
-          <div class="footer-links">
-            <a href="#service-placement" class="footer-link">Placement Training</a>
-            <a href="#service-internship" class="footer-link">Internship Programs</a>
-            <a href="#service-software" class="footer-link">Software Development</a>
-            <a href="#why-us" class="footer-link">Why Choose Us</a>
+
+        <div class="footer-links-row">
+          <div>
+            <div class="footer-col-title">Services</div>
+            <div class="footer-col-links">
+              <a href="#services">Software Development</a>
+              <a href="#services">Enterprise ERP</a>
+              <a href="#services">Autonomous AI Agents</a>
+              <a href="#academy">Placement Training</a>
+            </div>
           </div>
-        </div>
-        
-        <div class="footer-column">
-          <h4>Platforms</h4>
-          <div class="footer-links">
-            <a href="https://internship.rademics.com/" target="_blank" rel="noopener" class="footer-link">Internship Portal</a>
-            <a href="https://rademics.com/" target="_blank" rel="noopener" class="footer-link">Rademics</a>
-            <a href="https://onlinecourses.rademics.com/index" target="_blank" rel="noopener" class="footer-link">Online Courses</a>
-            <a href="https://publicationmart.com/" target="_blank" rel="noopener" class="footer-link">Publication Mart</a>
-            <a href="https://laryoh.com/index" target="_blank" rel="noopener" class="footer-link">Laryoh</a>
-            <a href="https://www.inkmybook.com/" target="_blank" rel="noopener" class="footer-link">InkMyBook</a>
+
+          <div>
+            <div class="footer-col-title">Platforms</div>
+            <div class="footer-col-links">
+              <a href="https://52digit.com/" target="_blank" rel="noopener">52digit ERP</a>
+              <a href="https://rademics.ai/" target="_blank" rel="noopener">Rademics.ai</a>
+              <a href="https://internship.rademics.com/" target="_blank" rel="noopener">Internship Portal</a>
+            </div>
           </div>
-        </div>
-        
-        <div class="footer-column">
-          <h4>Company</h4>
-          <div class="footer-links">
-            <a href="#about" class="footer-link">About Us</a>
-            <a href="#portfolio" class="footer-link">Portfolio</a>
-            <a href="#approach" class="footer-link">Our Approach</a>
-            <a href="#contact" class="footer-link">Contact</a>
+
+          <div>
+            <div class="footer-col-title">Portal</div>
+            <div class="footer-col-links">
+              <a href="/admin">Admin CRM</a>
+              <a href="mailto:info@radinfotec.com">info@radinfotec.com</a>
+              <a href="tel:+917604957084">+91 76049 57084</a>
+            </div>
           </div>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
-        <p>&copy; <span id="current-year">2026</span> Radinfo Tech. All rights reserved. Coimbatore, Tamil Nadu, India.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+        <div>
+          &copy; <span id="current-year">2026</span> Radinfo Tech. All rights reserved. Coimbatore, Tamil Nadu, India.
+        </div>
+        <div>
+          Production Deployment &bull; 99.8% Availability
         </div>
       </div>
+
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=4.0"></script>
+  
+  <!-- Inline Engine: Hero Word Rotation + Story Revealing Scroll + Number Counting -->
+  <script id="inline-story-engine">
+  (function() {
+    // --- 1. Hero Word Rotator (Zero Clipping, Fluid Soft Glide) ---
+    var words = [
+      "Built for Scale,",
+      "Powered by AI Agents,",
+      "Engineered for ERP,",
+      "Deploying Live SaaS,",
+      "Tested in Production,",
+      "Trained for Careers,"
+    ];
+    var heroWordEl = document.getElementById('animatedHeroWord');
+    if (heroWordEl) {
+      var wordIdx = 0;
+      setInterval(function() {
+        heroWordEl.className = 'animated-hero-word out';
+        setTimeout(function() {
+          wordIdx = (wordIdx + 1) % words.length;
+          heroWordEl.textContent = words[wordIdx];
+          heroWordEl.className = 'animated-hero-word prep';
+          void heroWordEl.offsetWidth;
+          heroWordEl.className = 'animated-hero-word in';
+        }, 280);
+      }, 2800);
+    }
+
+    // --- 2. Dynamic Number Counting Engine (Exponential Ease-Out) ---
+    function runCounter(el) {
+      if (!el || el.getAttribute('data-has-counted') === 'true') return;
+      el.setAttribute('data-has-counted', 'true');
+
+      var target = parseFloat(el.getAttribute('data-target')) || 0;
+      var suffix = el.getAttribute('data-suffix') || '';
+      var prefix = el.getAttribute('data-prefix') || '';
+      var decimals = parseInt(el.getAttribute('data-decimals')) || (target % 1 !== 0 ? 1 : 0);
+      var duration = parseInt(el.getAttribute('data-duration')) || 1700;
+      var startTime = null;
+
+      function update(now) {
+        if (!startTime) startTime = now;
+        var elapsed = now - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        // Exponential ease-out curve for natural deceleration
+        var ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        var current = target * ease;
+        el.textContent = prefix + (decimals > 0 ? current.toFixed(decimals) : Math.round(current)) + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = prefix + (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    // --- 3. Story Revealing & Counter Observer ---
+    function initStoryAndCounters() {
+      var storyNodes = document.querySelectorAll('.story-reveal, .reveal');
+      var counterNodes = document.querySelectorAll('[data-target]');
+
+      if ('IntersectionObserver' in window) {
+        var storyObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              var childCounters = entry.target.querySelectorAll('[data-target]');
+              childCounters.forEach(function(c) { runCounter(c); });
+              storyObs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.10,
+          rootMargin: '0px 0px -30px 0px'
+        });
+
+        storyNodes.forEach(function(el) { storyObs.observe(el); });
+
+        var counterObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              runCounter(entry.target);
+              counterObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        counterNodes.forEach(function(c) {
+          if (!c.closest('.hero-metrics-strip')) {
+            counterObs.observe(c);
+          }
+        });
+      } else {
+        storyNodes.forEach(function(el) { el.classList.add('visible'); });
+        counterNodes.forEach(function(c) { runCounter(c); });
+      }
+
+      // Trigger Hero metrics right as the page loader fades
+      setTimeout(function() {
+        document.querySelectorAll('.hero-metrics-strip [data-target]').forEach(function(c) {
+          runCounter(c);
+        });
+      }, 950);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStoryAndCounters);
+    } else {
+      initStoryAndCounters();
+    }
+  })();
+  </script>
 </body>
 </html>
